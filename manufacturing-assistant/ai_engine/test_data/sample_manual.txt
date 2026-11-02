@@ -1,0 +1,13 @@
+SAMPLE MACHINE MANUAL
+
+Page 1: Machine Specifications
+
+Machine Name: Industrial Pump X100
+Maximum Pressure: 10 bar
+Operating Temperature: 80 degrees Celsius
+
+Page 2: Safety Instructions
+
+1. Switch off power before maintenance.
+2. Wear protective gloves.
+3. Never operate above maximum pressure.

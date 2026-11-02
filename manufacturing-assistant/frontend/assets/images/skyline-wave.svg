@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" width="100%" height="100%" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="skylineGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9B96E" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#C99A56" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#382A23" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0E0C0A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="buildingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A3B32" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#2A201A" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#140F0D" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="buildingGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#342822" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#100C0A" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C99A56" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#E9B96E" stop-opacity="0.6"/>
+      <stop offset="35%" stop-color="#FFE8C2" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#C99A56" stop-opacity="0.5"/>
+      <stop offset="85%" stop-color="#E9B96E" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C99A56" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E9B96E" stop-opacity="0.8"/>
+      <stop offset="25%" stop-color="#C99A56" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#FFE8C2" stop-opacity="0.9"/>
+      <stop offset="80%" stop-color="#C99A56" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#E9B96E" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="ribbonFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C99A56" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#E9B96E" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Golden Horizon Glow behind buildings -->
+  <ellipse cx="900" cy="270" rx="600" ry="120" fill="url(#skylineGlow)"/>
+  <ellipse cx="600" cy="280" rx="400" ry="100" fill="url(#skylineGlow)"/>
+
+  <!-- Background Layer: Distant Silhouettes -->
+  <g fill="url(#buildingGradDark)" opacity="0.65">
+    <!-- Tall chimneys & stacks -->
+    <rect x="420" y="90" width="8" height="180" rx="2" />
+    <rect x="435" y="110" width="6" height="160" rx="2" />
+    <rect x="780" y="70" width="9" height="200" rx="2" />
+    <rect x="800" y="85" width="7" height="185" rx="2" />
+    <rect x="1260" y="65" width="10" height="205" rx="2" />
+    <rect x="1285" y="80" width="8" height="190" rx="2" />
+    <!-- Distant structures -->
+    <polygon points="380,270 380,180 470,180 470,270" />
+    <polygon points="720,270 720,160 840,160 840,270" />
+    <polygon points="1200,270 1200,150 1320,150 1320,270" />
+  </g>
+
+  <!-- Midground Layer: Detailed Industrial Cityscape Architecture -->
+  <g fill="url(#buildingGrad)" stroke="#5A473D" stroke-width="0.5">
+    <!-- Warehouse 1 (Left-Center) -->
+    <polygon points="460,270 460,175 510,145 560,175 560,270" />
+    <rect x="560" y="190" width="110" height="80" />
+    <!-- Windows row 1 -->
+    <g fill="#E9B96E" opacity="0.45">
+      <rect x="475" y="185" width="6" height="8" rx="1"/>
+      <rect x="495" y="185" width="6" height="8" rx="1"/>
+      <rect x="515" y="185" width="6" height="8" rx="1"/>
+      <rect x="535" y="185" width="6" height="8" rx="1"/>
+      <rect x="475" y="210" width="6" height="8" rx="1"/>
+      <rect x="495" y="210" width="6" height="8" rx="1"/>
+      <rect x="515" y="210" width="6" height="8" rx="1"/>
+      <rect x="535" y="210" width="6" height="8" rx="1"/>
+      <rect x="575" y="205" width="10" height="12" rx="1"/>
+      <rect x="595" y="205" width="10" height="12" rx="1"/>
+      <rect x="615" y="205" width="10" height="12" rx="1"/>
+      <rect x="635" y="205" width="10" height="12" rx="1"/>
+    </g>
+
+    <!-- Center Industrial Factory Complex -->
+    <rect x="670" y="150" width="140" height="120" />
+    <polygon points="810,270 810,135 850,115 890,135 890,270" />
+    <rect x="890" y="165" width="120" height="105" />
+    <!-- Factory Windows & Light details -->
+    <g fill="#FFE8C2" opacity="0.55">
+      <rect x="685" y="165" width="8" height="10" rx="1"/>
+      <rect x="705" y="165" width="8" height="10" rx="1"/>
+      <rect x="725" y="165" width="8" height="10" rx="1"/>
+      <rect x="745" y="165" width="8" height="10" rx="1"/>
+      <rect x="765" y="165" width="8" height="10" rx="1"/>
+      <rect x="785" y="165" width="8" height="10" rx="1"/>
+      <rect x="685" y="190" width="8" height="10" rx="1"/>
+      <rect x="705" y="190" width="8" height="10" rx="1"/>
+      <rect x="725" y="190" width="8" height="10" rx="1"/>
+      <rect x="745" y="190" width="8" height="10" rx="1"/>
+      <rect x="765" y="190" width="8" height="10" rx="1"/>
+      <rect x="785" y="190" width="8" height="10" rx="1"/>
+      <rect x="825" y="150" width="7" height="12" rx="1"/>
+      <rect x="845" y="150" width="7" height="12" rx="1"/>
+      <rect x="865" y="150" width="7" height="12" rx="1"/>
+      <rect x="825" y="175" width="7" height="12" rx="1"/>
+      <rect x="845" y="175" width="7" height="12" rx="1"/>
+      <rect x="865" y="175" width="7" height="12" rx="1"/>
+      <rect x="910" y="180" width="9" height="14" rx="1"/>
+      <rect x="930" y="180" width="9" height="14" rx="1"/>
+      <rect x="950" y="180" width="9" height="14" rx="1"/>
+      <rect x="970" y="180" width="9" height="14" rx="1"/>
+    </g>
+
+    <!-- Chemical / Refinery towers & piping (Right Side) -->
+    <rect x="1010" y="185" width="80" height="85" />
+    <rect x="1090" y="130" width="60" height="140" rx="4" />
+    <rect x="1150" y="170" width="70" height="100" />
+    <g fill="#E9B96E" opacity="0.4">
+      <rect x="1105" y="150" width="6" height="8" rx="1"/>
+      <rect x="1125" y="150" width="6" height="8" rx="1"/>
+      <rect x="1105" y="175" width="6" height="8" rx="1"/>
+      <rect x="1125" y="175" width="6" height="8" rx="1"/>
+      <rect x="1105" y="200" width="6" height="8" rx="1"/>
+      <rect x="1125" y="200" width="6" height="8" rx="1"/>
+    </g>
+    <!-- Roof equipment / cranes -->
+    <path d="M700,150 L700,120 L730,135 Z" fill="#4A3B32" />
+    <path d="M930,165 L930,135 L960,150 Z" fill="#4A3B32" />
+    <line x1="850" y1="115" x2="850" y2="70" stroke="#C99A56" stroke-width="2" />
+    <circle cx="850" cy="70" r="3" fill="#E9B96E" filter="url(#goldGlow)" />
+  </g>
+
+  <!-- Golden Horizon Baseline Glow Line -->
+  <line x1="0" y1="270" x2="1600" y2="270" stroke="url(#goldRibbon1)" stroke-width="2" filter="url(#goldGlow)" />
+
+  <!-- ============================================================
+       Sweeping Fluid Gold Ribbon Waves (Left, Center, Right)
+       ============================================================ -->
+  <!-- Bottom-Left Sweeping Wave Ribbon -->
+  <path d="M-50,320 C120,310 240,260 360,220 C480,180 580,240 700,280 C800,310 950,310 1100,285 C1300,250 1480,270 1650,230 L1650,320 L-50,320 Z" fill="url(#ribbonFill)" />
+
+  <!-- Main High-Intensity Golden Glowing Curves -->
+  <!-- Wave 1: Dynamic sweeping line from bottom-left corner across to center-right -->
+  <path d="M-80,310 C100,300 220,245 350,210 C460,180 540,215 640,255 C740,295 880,305 1020,280 C1200,250 1420,285 1680,210" 
+        fill="none" stroke="url(#goldRibbon1)" stroke-width="3" filter="url(#goldGlow)" />
+
+  <!-- Wave 2: Complementary secondary ribbon -->
+  <path d="M-60,320 C80,295 180,260 290,240 C400,220 500,250 620,285 C750,320 900,315 1060,280 C1240,240 1450,260 1660,245" 
+        fill="none" stroke="url(#goldRibbon2)" stroke-width="1.8" opacity="0.8" />
+
+  <!-- Wave 3: Subtle accent highlight strand -->
+  <path d="M10,290 C140,270 260,220 380,205 C500,190 580,235 680,270 C800,310 980,300 1150,265 C1320,230 1500,250 1620,220" 
+        fill="none" stroke="#FFE8C2" stroke-width="1.2" opacity="0.65" filter="url(#goldGlow)" />
+
+  <!-- Bottom-Right Ascending Wave -->
+  <path d="M1250,320 C1340,300 1440,260 1550,220 C1590,205 1630,200 1680,195" 
+        fill="none" stroke="url(#goldRibbon1)" stroke-width="2.5" filter="url(#goldGlow)" />
+</svg>
+

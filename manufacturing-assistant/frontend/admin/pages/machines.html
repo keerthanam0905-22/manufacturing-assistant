@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Assistant | Admin Console</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/luxury-theme.css">
+    <!-- Custom Admin Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand text-decoration-none d-flex align-items-center gap-2">
+                    <div class="sidebar-brand-icon">
+                        <i class="bi bi-cpu-fill"></i>
+                    </div>
+                    <div class="lh-1">
+                        <div class="fw-bold text-white small">Manufacturing Assistant</div>
+                        <div class="role-badge-pill role-badge-admin mt-1" style="font-size: 0.62rem; padding: 0.12rem 0.45rem;">ADMIN CONSOLE</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main Console</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard Home</span>
+                </a>
+                <a href="machines.html" class="sidebar-link active">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Machines</span>
+                    <span class="badge-count">24</span>
+                </a>
+                <a href="manuals.html" class="sidebar-link">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    <span>Manuals &amp; Docs</span>
+                    <span class="badge-count">68</span>
+                </a>
+
+                <div class="nav-section-label mt-3">Shortcuts</div>
+                <a href="dashboard.html#users" class="sidebar-link">
+                    <i class="bi bi-people-fill"></i>
+                    <span>User Management</span>
+                </a>
+                <a href="dashboard.html#ai-kb" class="sidebar-link">
+                    <i class="bi bi-database-fill-gear"></i>
+                    <span>AI Knowledge Base</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout btn-logout-trigger w-100 justify-content-center">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Topbar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div class="topbar-breadcrumbs d-none d-md-block">
+                        <a href="dashboard.html" class="text-decoration-none text-muted">Console</a> / <span class="current">Machine Registry</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-status-indicator d-none d-sm-flex">
+                        <span class="status-dot"></span>
+                        <span>Django REST API Connected</span>
+                    </div>
+
+                    <div class="user-profile-badge">
+                        <div class="user-avatar-sm" id="topbar-user-avatar">A</div>
+                        <div class="d-none d-md-block">
+                            <div class="fw-semibold lh-1" id="topbar-user-email">admin@enterprise.com</div>
+                            <span class="role-pill" id="topbar-user-role">ADMIN</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="admin-content">
+                <div id="machines-notice-container"></div>
+
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class="bi bi-gear-wide-connected text-info"></i> Industrial Machine Registry
+                        </h2>
+                        <p class="section-subtitle">Manage equipment inventory, operational statuses, and manual associations.</p>
+                    </div>
+                    <button class="btn btn-primary-glass" data-bs-toggle="modal" data-bs-target="#addMachineModal">
+                        <i class="bi bi-plus-circle"></i> Register Equipment
+                    </button>
+                </div>
+
+                <div class="glass-panel">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-7">
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+                                <input type="text" id="machine-search" class="form-control form-control-glass" placeholder="Search equipment by model, serial number, department...">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <select id="machine-status-filter" class="form-select form-select-glass">
+                                <option value="all">Filter by: All Statuses</option>
+                                <option value="operational">Operational</option>
+                                <option value="maintenance">Under Maintenance</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Equipment ID</th>
+                                    <th>Equipment Name &amp; Model</th>
+                                    <th>Serial Number</th>
+                                    <th>Department</th>
+                                    <th>Operational Status</th>
+                                    <th>Manuals</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="machines-table-body">
+                                <!-- Populated dynamically by machines.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal: Register Machine -->
+    <div class="modal fade modal-glass" id="addMachineModal" tabindex="-1" aria-labelledby="addMachineModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="addMachineModalLabel">
+                        <i class="bi bi-plus-circle text-info me-2"></i>Register Industrial Machine
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="add-machine-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label  small">Equipment Name *</label>
+                            <input type="text" name="machineName" class="form-control form-control-glass" placeholder="e.g. CNC Milling Center 5-Axis" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Model Specification *</label>
+                            <input type="text" name="machineModel" class="form-control form-control-glass" placeholder="e.g. Haas UMC-750" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Serial Number *</label>
+                            <input type="text" name="serialNumber" class="form-control form-control-glass" placeholder="e.g. SN-HAAS-2024-88" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Plant Department *</label>
+                            <input type="text" name="department" class="form-control form-control-glass" placeholder="e.g. Precision Machining Division" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Initial Operational Status</label>
+                            <select name="status" class="form-select form-select-glass">
+                                <option value="operational">Operational</option>
+                                <option value="maintenance">Under Maintenance</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-glass">Register Equipment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin Scripts -->
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/machines.js"></script>
+</body>
+</html>
+

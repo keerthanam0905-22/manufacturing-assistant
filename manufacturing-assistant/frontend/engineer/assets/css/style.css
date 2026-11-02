@@ -1,0 +1,472 @@
+/**
+ * style.css
+ * Manufacturing Assistant - Field Engineer Dashboard
+ * EXACT RECREATION OF ADMIN DASHBOARD LUXURY THEME:
+ * Deep Espresso/Charcoal Black + Antique Gold + High Contrast Typography
+ */
+
+@import url('../../../assets/css/luxury-theme.css');
+
+/* ============================================================
+   ENGINEER LAYOUT & COLOR SYSTEM
+   ============================================================ */
+:root {
+    --eng-bg:             var(--lux-bg-base);
+    --eng-panel-bg:       var(--lux-panel-bg);
+    --eng-card-bg:        var(--lux-card-bg);
+    --eng-border:         var(--lux-panel-border);
+    --eng-gold:           var(--lux-gold);
+    --eng-gold-warm:      var(--lux-gold-warm);
+    --eng-gold-glow:      var(--lux-gold-glow);
+}
+
+/* Base Body */
+body.industrial-theme {
+    background-color: var(--lux-bg-base) !important;
+    background-image: 
+        radial-gradient(ellipse 90% 40% at 50% 100%, rgba(201, 154, 86, 0.18) 0%, rgba(56, 42, 35, 0.12) 40%, transparent 80%),
+        radial-gradient(ellipse 40% 30% at 15% 95%, rgba(233, 185, 110, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(201, 154, 86, 0.12) 0%, transparent 70%) !important;
+    background-attachment: fixed;
+    color: var(--lux-text-body);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.unified-topbar {
+    height: var(--topbar-height);
+    background: rgba(14, 12, 10, 0.94) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--lux-panel-border);
+    padding: 0 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.unified-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none !important;
+}
+
+.unified-brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(201, 154, 86, 0.3) 0%, rgba(35, 28, 22, 0.8) 100%) !important;
+    border: 1px solid rgba(233, 185, 110, 0.6) !important;
+    color: var(--lux-gold-warm) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 18px var(--lux-gold-glow);
+    flex-shrink: 0;
+}
+
+.unified-brand-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    line-height: 1.15;
+}
+
+.unified-brand-subtitle {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--lux-gold) !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.unified-profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 1rem 0.35rem 0.45rem;
+    background: rgba(24, 20, 18, 0.85);
+    border: 1px solid var(--lux-panel-border);
+    border-radius: 30px;
+    color: var(--lux-text-cream);
+    font-size: 0.86rem;
+}
+
+.unified-profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #E8D5B5;
+    color: #14100D;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lux-gold);
+}
+
+.role-badge-engineer {
+    background: rgba(201, 154, 86, 0.18) !important;
+    border: 1px solid rgba(201, 154, 86, 0.35) !important;
+    color: var(--lux-gold-warm) !important;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   SIDEBAR (Desktop & Offcanvas)
+   ============================================================ */
+.sidebar {
+    background: rgba(18, 15, 13, 0.96) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-right: 1px solid var(--lux-panel-border) !important;
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: var(--topbar-height);
+    height: calc(100vh - var(--topbar-height));
+    overflow-y: auto;
+}
+
+.sidebar-heading {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--lux-text-muted) !important;
+}
+
+/* Navigation Links */
+.nav-pills .nav-link {
+    color: var(--lux-text-muted) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 12px !important;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    padding: 0.72rem 1rem !important;
+}
+
+.nav-pills .nav-link i {
+    font-size: 1.15rem;
+    color: var(--lux-text-muted);
+    transition: color 0.2s ease;
+}
+
+.nav-pills .nav-link:hover {
+    color: var(--lux-text-cream) !important;
+    background: rgba(201, 154, 86, 0.1) !important;
+    border-color: rgba(201, 154, 86, 0.15) !important;
+}
+
+.nav-pills .nav-link:hover i {
+    color: var(--lux-gold-warm);
+}
+
+/* Active Nav Pill: Luminous Warm Gold Gradient from Admin Image 1 */
+.nav-pills .nav-link.active {
+    color: #ffffff !important;
+    background: linear-gradient(90deg, rgba(201, 154, 86, 0.38) 0%, rgba(138, 96, 43, 0.25) 55%, rgba(45, 34, 27, 0.1) 100%) !important;
+    border: 1px solid rgba(233, 185, 110, 0.55) !important;
+    box-shadow: 0 0 20px rgba(201, 154, 86, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    font-weight: 600;
+}
+
+.nav-pills .nav-link.active i {
+    color: var(--lux-gold-warm) !important;
+}
+
+/* Active Station Card in Sidebar */
+.sidebar-asset-card {
+    background: var(--lux-card-bg) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================
+   PAGE HEADER & SECTION HEADINGS
+   ============================================================ */
+.engineer-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.15);
+}
+
+.engineer-title-group {
+    border-left: 3.5px solid var(--lux-gold-warm);
+    padding-left: 14px;
+}
+
+.engineer-page-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.engineer-page-subtitle {
+    font-size: 0.88rem;
+    color: var(--lux-text-muted);
+    margin: 0.35rem 0 0 0;
+}
+
+/* ============================================================
+   KPI STAT CARDS (4-Card Row Format)
+   ============================================================ */
+.stat-card {
+    background: var(--lux-card-bg) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(233, 185, 110, 0.12) !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(233, 185, 110, 0.5) !important;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55), 0 0 24px var(--lux-gold-glow) !important;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(201, 154, 86, 0.12) !important;
+    border: 1px solid rgba(201, 154, 86, 0.35) !important;
+    color: var(--lux-gold-warm) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(201, 154, 86, 0.15);
+}
+
+.stat-card-wave {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 110px;
+    height: 40px;
+    background-image: url('../../assets/images/card-wave.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   MACHINE HERO SECTION (CNC 5-Axis Milling Machine)
+   ============================================================ */
+.machine-hero-card {
+    background: var(--lux-panel-bg) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(233, 185, 110, 0.1) !important;
+    overflow: hidden;
+}
+
+.machine-hero-card .card-header {
+    background: rgba(20, 16, 14, 0.75) !important;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.15) !important;
+}
+
+.machine-hero-card .card-footer {
+    background: rgba(20, 16, 14, 0.6) !important;
+    border-top: 1px solid rgba(201, 154, 86, 0.12) !important;
+}
+
+/* ============================================================
+   ASK AI & RAG CHAT WORKSTATION
+   ============================================================ */
+#askAiSection .card,
+.chat-panel-card {
+    background: var(--lux-panel-bg) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+.chat-bubble-ai {
+    background: rgba(30, 24, 20, 0.85) !important;
+    border: 1px solid rgba(201, 154, 86, 0.25) !important;
+    border-radius: 14px !important;
+    color: var(--lux-text-cream) !important;
+}
+
+.chat-bubble-user {
+    background: linear-gradient(135deg, rgba(201, 154, 86, 0.25) 0%, rgba(138, 96, 43, 0.15) 100%) !important;
+    border: 1px solid rgba(233, 185, 110, 0.4) !important;
+    border-radius: 14px !important;
+    color: #ffffff !important;
+}
+
+/* Primary Button: Antique Gold Gradient */
+.btn-primary,
+.btn-ask-ai,
+#btnAskAiSubmit {
+    background: linear-gradient(135deg, #E9B96E 0%, #C99A56 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #140F0B !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 16px var(--lux-gold-glow) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover,
+.btn-ask-ai:hover,
+#btnAskAiSubmit:hover {
+    background: linear-gradient(135deg, #FFE8C2 0%, #E9B96E 100%) !important;
+    box-shadow: 0 6px 24px var(--lux-gold-glow-high) !important;
+    transform: translateY(-1px);
+    color: #0E0A08 !important;
+}
+
+/* Secondary Button: Dark Glass with Gold Border */
+.btn-secondary,
+.btn-outline-secondary,
+.btn-secondary-glass {
+    background: rgba(28, 23, 20, 0.85) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    color: var(--lux-text-cream) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-secondary:hover,
+.btn-outline-secondary:hover,
+.btn-secondary-glass:hover {
+    background: rgba(201, 154, 86, 0.18) !important;
+    border-color: var(--lux-gold) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px var(--lux-gold-glow) !important;
+}
+
+/* ============================================================
+   QUERY HISTORY & MANUAL ACCORDION
+   ============================================================ */
+.accordion-item {
+    background: var(--lux-card-bg) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 12px !important;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.accordion-button {
+    background: rgba(22, 18, 15, 0.8) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+    background: rgba(201, 154, 86, 0.15) !important;
+    color: var(--lux-gold-warm) !important;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.2) !important;
+}
+
+.accordion-body {
+    background: rgba(18, 14, 12, 0.6) !important;
+    color: var(--lux-text-cream) !important;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-content {
+    background: rgba(22, 18, 15, 0.98) !important;
+    backdrop-filter: blur(28px) saturate(160%) !important;
+    border: 1px solid rgba(201, 154, 86, 0.35) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px var(--lux-gold-glow) !important;
+    color: var(--lux-text-cream) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(201, 154, 86, 0.15) !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(201, 154, 86, 0.15) !important;
+}
+
+/* ============================================================
+   RESPONSIVE SPACING, PADDING & OVERFLOW ADJUSTMENTS (CSS-ONLY)
+   ============================================================ */
+@media (max-width: 992px) {
+    #mainContent {
+        padding: 1.5rem 1.25rem 3.5rem 1.25rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #mainContent {
+        padding: 1.25rem 1rem 3rem 1rem !important;
+    }
+    .engineer-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    #askAiSection .card-body {
+        padding: 1.25rem 1rem !important;
+    }
+    .prompt-chip {
+        padding: 0.35rem 0.65rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #mainContent {
+        padding: 1rem 0.75rem 2.5rem 0.75rem !important;
+    }
+    .engineer-title-group {
+        padding-left: 10px;
+        border-left-width: 3px;
+    }
+    .engineer-page-title {
+        font-size: 1.35rem;
+    }
+    .engineer-page-subtitle {
+        font-size: 0.82rem;
+    }
+    #askAiSection .card-header {
+        padding: 0.85rem 1rem !important;
+    }
+    #askAiSection .card-body {
+        padding: 1rem 0.85rem !important;
+    }
+    .stat-card .card-body {
+        padding: 0.95rem 1rem !important;
+    }
+    #aiQuestionForm .d-flex.align-items-center.justify-content-between {
+        flex-direction: column-reverse;
+        gap: 0.65rem;
+        align-items: stretch !important;
+    }
+    #resetQuestionBtn,
+    #askAiBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}

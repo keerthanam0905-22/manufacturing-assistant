@@ -1,0 +1,19 @@
+/**
+ * shared-theme.css
+ * Forwarding alias to luxury-theme.css to prevent any legacy cyan/blue style leaks.
+ */
+
+@import url('luxury-theme.css');
+
+:root {
+    --bg-base: var(--lux-bg-base);
+    --bg-deep: #080605;
+    --bg-surface: var(--lux-bg-elevated);
+    --bg-surface-elevated: #221D19;
+    --accent-blue: var(--lux-gold);
+    --accent-cyan: var(--lux-gold-warm);
+    --accent-indigo: var(--lux-gold);
+    --text-primary: var(--lux-text-white);
+    --text-secondary: var(--lux-text-cream);
+    --text-muted: var(--lux-text-muted);
+}

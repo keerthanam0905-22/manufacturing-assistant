@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Assistant | Admin Console</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/luxury-theme.css">
+    <!-- Custom Admin Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/workflow-components.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- ==========================================================================
+             1. Sidebar Navigation
+             ========================================================================== -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand text-decoration-none d-flex align-items-center gap-2">
+                    <div class="sidebar-brand-icon">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+                    <div class="lh-1">
+                        <div class="sidebar-brand-title">Manufacturing Assistant</div>
+                        <div class="sidebar-brand-sub">ADMIN CONSOLE</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main Console</div>
+                <a href="#overview" class="sidebar-link active" data-module="overview">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#machines" class="sidebar-link" data-module="machines">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Machines</span>
+                    <span class="badge-count">24</span>
+                </a>
+                <a href="#manuals" class="sidebar-link" data-module="manuals">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    <span>Manuals &amp; Docs</span>
+                    <span class="badge-count">68</span>
+                </a>
+
+                <div class="nav-section-label mt-3">Intelligence &amp; Governance</div>
+                <a href="#ai-kb" class="sidebar-link" data-module="ai-kb">
+                    <i class="bi bi-database-fill-gear"></i>
+                    <span>AI Knowledge Base</span>
+                </a>
+                <a href="#users" class="sidebar-link" data-module="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>User Management</span>
+                </a>
+                <a href="#logs" class="sidebar-link" data-module="logs">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Activity Logs</span>
+                </a>
+                <a href="#product-types" class="sidebar-link" data-module="product-types">
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span>Product Types <span class="badge bg-primary-subtle text-info ms-1" style="font-size:0.65rem;">Phase 2</span></span>
+                </a>
+
+                <div class="nav-section-label mt-3">System</div>
+                <a href="#settings" class="sidebar-link" data-module="settings">
+                    <i class="bi bi-sliders"></i>
+                    <span>Settings &amp; Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout btn-logout-trigger w-100 justify-content-center">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ==========================================================================
+             2. Main Content & Topbar
+             ========================================================================== -->
+        <div class="admin-main">
+            <!-- Topbar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div class="topbar-breadcrumbs d-none d-md-flex align-items-center gap-2 text-nowrap">
+                        <span>Console</span> <span class="text-muted">/</span> <span class="current" id="breadcrumb-module">Overview</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right d-flex align-items-center gap-3 text-nowrap flex-nowrap">
+                    <div class="system-status-indicator d-none d-sm-inline-flex">
+                        <span class="status-dot"></span>
+                        <span>System Online</span>
+                    </div>
+
+                                        <!-- Workflow Notification Bell Mount Point -->
+                    <div id="adminWorkflowNotifMount" class="d-inline-flex align-items-center"></div>
+
+                    <div class="user-profile-badge">
+                        <div class="user-avatar-sm" id="topbar-user-avatar">A</div>
+                        <div class="d-none d-md-block">
+                            <div class="fw-semibold lh-1" id="topbar-user-email">admin@enterprise.com</div>
+                            <span class="role-pill" id="topbar-user-role">ADMIN</span>
+                        </div>
+                        <i class="bi bi-chevron-down ms-1 text-muted" style="font-size: 0.72rem;"></i>
+                    </div>
+                    <a href="../index.html" class="btn-signout-unified ms-1" title="Sign Out">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span class="d-none d-md-inline">Sign Out</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Area -->
+            <main class="admin-content">
+                <!-- ==================================================================
+                     MODULE 1: Overview Dashboard
+                     ================================================================== -->
+                <section id="module-overview" class="dashboard-module-view">
+                    <div id="overview-notice-container"></div>
+
+                    <!-- Page Header with Left Gold Accent Bar -->
+                    <div class="lux-page-header">
+                        <div class="lux-title-group">
+                            <h2 class="lux-page-title">Operations Overview</h2>
+                            <p class="lux-page-subtitle">Real-time status of manufacturing machinery, manuals, and AI intelligence indexing.</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="btn-upload-manual" onclick="document.querySelector('[data-module=\'manuals\']').click()">
+                                <i class="bi bi-cloud-arrow-up"></i> Upload Manual
+                            </button>
+                            <button class="btn-add-equipment" data-bs-toggle="modal" data-bs-target="#addMachineModal">
+                                <i class="bi bi-plus-circle-fill"></i> Add Equipment
+                            </button>
+                        </div>
+                    </div>
+
+                                        <!-- Exactly 4 KPI Cards Grid from Reference Image 1 -->
+                    <div class="kpi-row-exact">
+                        <!-- Card 1: Total Technical PDFs -->
+                        <div class="lux-kpi-card" id="kpi-card-manuals" onclick="document.querySelector('[data-module=\'manuals\']').click()">
+                            <div>
+                                <div class="kpi-card-header">
+                                    <div class="kpi-icon-badge">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </div>
+                                    <div class="kpi-text-block">
+                                        <span class="kpi-metric-title">Total Technical PDFs</span>
+                                        <span class="kpi-metric-number" id="stat-total-manuals">68</span>
+                                    </div>
+                                </div>
+                                <div class="kpi-trend-pill up">
+                                    <i class="bi bi-arrow-up-short fs-6"></i> 8% from last month
+                                </div>
+                            </div>
+                            <div class="kpi-wave-graphic"></div>
+                        </div>
+
+                        <!-- Card 2: Pending PDF Approvals (Knowledge Gap Queue) -->
+                        <div class="lux-kpi-card" id="kpi-card-approvals" onclick="document.getElementById('admin-pdf-approval-section').scrollIntoView({ behavior: 'smooth' })">
+                            <div>
+                                <div class="kpi-card-header">
+                                    <div class="kpi-icon-badge">
+                                        <i class="bi bi-hourglass-split"></i>
+                                    </div>
+                                    <div class="kpi-text-block">
+                                        <span class="kpi-metric-title">Pending PDF Approvals</span>
+                                        <span class="kpi-metric-number text-warning" id="stat-pending-approvals">1</span>
+                                    </div>
+                                </div>
+                                <div class="kpi-trend-pill up">
+                                    <i class="bi bi-exclamation-circle-fill fs-6 text-warning"></i> Requires Admin Review
+                                </div>
+                            </div>
+                            <div class="kpi-wave-graphic"></div>
+                        </div>
+
+                        <!-- Card 3: Successfully Indexed PDFs -->
+                        <div class="lux-kpi-card" id="kpi-card-indexed" onclick="document.querySelector('[data-module=\'ai-kb\']').click()">
+                            <div>
+                                <div class="kpi-card-header">
+                                    <div class="kpi-icon-badge">
+                                        <i class="bi bi-shield-check"></i>
+                                    </div>
+                                    <div class="kpi-text-block">
+                                        <span class="kpi-metric-title">Successfully Indexed</span>
+                                        <span class="kpi-metric-number text-success" id="stat-indexed-manuals">65</span>
+                                    </div>
+                                </div>
+                                <div class="kpi-trend-pill up">
+                                    <i class="bi bi-arrow-up-short fs-6"></i> 10% from last month
+                                </div>
+                            </div>
+                            <div class="kpi-wave-graphic"></div>
+                        </div>
+
+                        <!-- Card 4: Failed Processing -->
+                        <div class="lux-kpi-card" id="kpi-card-failed">
+                            <div>
+                                <div class="kpi-card-header">
+                                    <div class="kpi-icon-badge">
+                                        <i class="bi bi-x-octagon"></i>
+                                    </div>
+                                    <div class="kpi-text-block">
+                                        <span class="kpi-metric-title">Failed Processing</span>
+                                        <span class="kpi-metric-number" id="stat-failed-manuals">0</span>
+                                    </div>
+                                </div>
+                                <div class="kpi-trend-pill neutral">
+                                    <i class="bi bi-check2 fs-6 text-success"></i> 0% Error rate
+                                </div>
+                            </div>
+                            <div class="kpi-wave-graphic"></div>
+                        </div>
+                    </div>
+
+                    <!-- ==================================================================
+                         PDF APPROVAL REQUESTS (KNOWLEDGE GAP RESOLUTION WORKFLOW)
+                         ================================================================== -->
+                    <div class="glass-panel mt-4" id="admin-pdf-approval-section">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <div>
+                                <h5 class="fw-bold text-white mb-1">
+                                    <i class="bi bi-file-earmark-check text-warning me-2"></i>PDF Approval Requests
+                                    <span class="badge bg-warning text-dark ms-2" id="adminPendingApprovalsBadge">1 Pending</span>
+                                </h5>
+                                <p class="text-muted small mb-0">Supervisor technical submissions awaiting administrative review &amp; vector ingestion governance</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-sm btn-secondary-glass" onclick="KnowledgeGapAdmin.renderTable()">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Refresh Queue
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-glass align-middle mb-0" id="adminPdfApprovalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>DOCUMENT &amp; MACHINE</th>
+                                        <th>SUBMITTED BY</th>
+                                        <th>RELATED QUESTION</th>
+                                        <th>SUBMISSION DATE</th>
+                                        <th>STATUS</th>
+                                        <th class="text-end pe-3">ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminPdfApprovalsTableBody">
+                                    <!-- Populated dynamically via KnowledgeGapAdmin in admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 2: Machine Management
+                     ================================================================== -->
+                <section id="module-machines" class="dashboard-module-view d-none">
+                    <div id="machines-notice-container"></div>
+
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-gear-wide-connected text-info"></i> Machine Registry &amp; Management
+                            </h2>
+                            <p class="section-subtitle">Catalog of industrial machinery with linked manuals and operational parameters.</p>
+                        </div>
+                        <button class="btn btn-primary-glass" data-bs-toggle="modal" data-bs-target="#addMachineModal">
+                            <i class="bi bi-plus-circle"></i> Register New Equipment
+                        </button>
+                    </div>
+
+                    <div class="glass-panel mb-4">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+                                    <input type="text" id="machine-search" class="form-control form-control-glass" placeholder="Search by name, model, or serial number...">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="machine-status-filter" class="form-select form-select-glass">
+                                    <option value="all">All Operational Statuses</option>
+                                    <option value="operational">Operational</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="offline">Offline</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <a href="machines.html" class="btn btn-secondary-glass w-100">
+                                    <i class="bi bi-box-arrow-up-right"></i> Expand View
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Equipment ID</th>
+                                        <th>Equipment &amp; Model</th>
+                                        <th>Serial Number</th>
+                                        <th>Department</th>
+                                        <th>Operational Status</th>
+                                        <th>Manuals</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="machines-table-body">
+                                    <!-- Rendered dynamically by machines.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 3: Manual Management
+                     ================================================================== -->
+                <section id="module-manuals" class="dashboard-module-view d-none">
+                    <div id="manuals-notice-container"></div>
+
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-file-earmark-pdf-fill text-danger"></i> Technical Manuals Management
+                            </h2>
+                            <p class="section-subtitle">Upload machine operation manuals, safety protocols, and wiring schematics for AI indexing.</p>
+                        </div>
+                        <a href="manuals.html" class="btn btn-secondary-glass">
+                            <i class="bi bi-box-arrow-up-right"></i> Open Dedicated Manuals Page
+                        </a>
+                    </div>
+
+                    <!-- Upload Panel -->
+                    <div class="glass-panel mb-4">
+                        <h5 class="fw-bold text-white mb-3">
+                            <i class="bi bi-cloud-arrow-up text-info me-2"></i>Dynamic PDF Manual Ingestion
+                        </h5>
+                        <p class="text-muted small mb-3">
+                            Upload arbitrary machine manuals provided during hackathon operations. The dynamic structure-aware engine extracts text via PyMuPDF, chunks with page tracking, and indexes vectors in Qdrant.
+                        </p>
+
+                        <!-- Progress Bar & Stage Indicator -->
+                        <div id="upload-progress-container" class="d-none"></div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label  small mb-1">Manual Document Title *</label>
+                                <input type="text" id="upload-manual-name" class="form-control form-control-glass" placeholder="e.g. Haas UMC-750 Operating Manual">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label  small mb-1">Target Machine / Equipment *</label>
+                                <select id="upload-machine-select" class="form-select form-select-glass">
+                                    <!-- Populated dynamically from backend -->
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label  small mb-1">Machine Model</label>
+                                <input type="text" id="upload-manual-model" class="form-control form-control-glass" placeholder="Auto-populated or enter model">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label  small mb-1">Manufacturer</label>
+                                <input type="text" id="upload-manual-mfg" class="form-control form-control-glass" placeholder="Auto-populated or enter manufacturer">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label  small mb-1">Manual Revision / Version *</label>
+                                <input type="text" id="upload-manual-rev" class="form-control form-control-glass" value="1.0" placeholder="e.g. 1.0, 2.1">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label  small mb-1">Document Category</label>
+                                <select id="upload-manual-category" class="form-select form-select-glass">
+                                    <option>Operator &amp; Maintenance Manual</option>
+                                    <option>Electrical Schematic &amp; Wiring</option>
+                                    <option>Troubleshooting &amp; Error Codes</option>
+                                    <option>Safety Protocol &amp; Compliance</option>
+                                    <option>Spare Parts Catalog</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label  small mb-1">Manual Description / Scope</label>
+                                <input type="text" id="upload-manual-desc" class="form-control form-control-glass" placeholder="Optional brief description of manual contents">
+                            </div>
+                        </div>
+
+                        <div class="upload-dropzone" id="manual-dropzone">
+                            <input type="file" id="manual-file-input" accept=".pdf" class="d-none">
+                            <i class="bi bi-file-earmark-arrow-up upload-icon"></i>
+                            <h6 class="text-white fw-bold mb-1">Drag and drop technical manual PDF here, or click to browse</h6>
+                            <p class="text-muted small mb-0">Supported format: PDF only &bull; Max size: 50 MB &bull; Dynamic page count</p>
+                            <div id="selected-file-name"></div>
+                        </div>
+
+                        <div class="text-end mt-3">
+                            <button id="start-upload-btn" class="btn btn-primary-glass" disabled>
+                                <i class="bi bi-cloud-arrow-up-fill me-2"></i>Upload &amp; Trigger AI Ingestion
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manuals Registry Table -->
+                    <div class="glass-panel">
+                        <h5 class="fw-bold text-white mb-3"><i class="bi bi-journals text-info me-2"></i>Ingested Technical Documents</h5>
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Document Title &amp; File</th>
+                                        <th>Target Equipment</th>
+                                        <th>Pages</th>
+                                        <th>Chunks</th>
+                                        <th>AI Index Status</th>
+                                        <th>Uploaded</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="manuals-table-body">
+                                    <!-- Populated dynamically by manuals.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 4: User Management (Admin, Engineer, Supervisor)
+                     ================================================================== -->
+                <section id="module-users" class="dashboard-module-view d-none">
+                    <div id="users-notice-container"></div>
+
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-people-fill text-info"></i> User &amp; Role Management
+                            </h2>
+                            <p class="section-subtitle">Manage role-based permissions across Admin, Engineer, and Supervisor tiers.</p>
+                        </div>
+                        <button class="btn btn-primary-glass" data-bs-toggle="modal" data-bs-target="#addUserModal"><i class="bi bi-person-plus-fill"></i> Add User</button>
+                    </div>
+
+                    <div class="glass-panel">
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email Address</th>
+                                        <th>Assigned Role</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Role Management</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body"><tr><td colspan="6" class="text-center text-muted py-3">Loading users...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 5: Activity Logs
+                     ================================================================== -->
+                <section id="module-logs" class="dashboard-module-view d-none">
+                    <div id="logs-notice-container"></div>
+
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-clock-history text-info"></i> System Activity &amp; Audit Logs
+                            </h2>
+                            <p class="section-subtitle">Real-time audit trail of machine registrations, dynamic manual ingestions, and administrative actions.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel">
+                        <!-- Filters -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-5">
+                                <input type="text" id="log-filter-search" class="form-control form-control-glass" placeholder="Search activity description...">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" id="log-filter-user" class="form-control form-control-glass" placeholder="Filter by username...">
+                            </div>
+                            <div class="col-md-3">
+                                <select id="log-filter-status" class="form-select form-select-glass">
+                                    <option value="all">All Statuses</option>
+                                    <option value="Success">Success</option>
+                                    <option value="Failed">Failed</option>
+                                    <option value="Uploaded">Uploaded</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>User &amp; Role</th>
+                                        <th>Activity Event</th>
+                                        <th>Target Equipment</th>
+                                        <th>Status</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activity-logs-table-body">
+                                    <tr><td colspan="6" class="text-center text-muted py-3">Loading audit logs...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 6: AI Knowledge Base / Document Processing Status
+                     ================================================================== -->
+                <section id="module-ai-kb" class="dashboard-module-view d-none">
+                    <div id="ai-kb-notice-container"></div>
+
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-database-fill-gear text-info"></i> AI Knowledge Base &amp; Vector Pipeline
+                            </h2>
+                            <p class="section-subtitle">Real-time statistics of vector embeddings in Qdrant, failed records management, and machine-isolated retrieval verification.</p>
+                        </div>
+                    </div>
+
+                    <!-- Knowledge Base Real KPI Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="kpi-card-unified">
+                                <div class="kpi-label">Total Indexed Manuals</div>
+                                <div class="kpi-value text-info" id="kb-total-indexed">0</div>
+                                <div class="small text-muted mt-1">Grounding database</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="kpi-card-unified">
+                                <div class="kpi-label">Indexed Semantic Chunks</div>
+                                <div class="kpi-value text-white" id="kb-total-chunks">0</div>
+                                <div class="small text-muted mt-1">1536-dim vectors</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="kpi-card-unified">
+                                <div class="kpi-label">Embedding Model</div>
+                                <div class="kpi-value fs-5 text-white mt-1" id="kb-embedding-model">text-embedding-3-small</div>
+                                <div class="small text-muted mt-1">OpenAI API / Local RAG</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="kpi-card-unified">
+                                <div class="kpi-label">Vector DB Status</div>
+                                <div class="mt-1"><span class="badge bg-success-subtle text-success fs-6" id="kb-vectordb-status">Connected</span></div>
+                                <div class="small text-muted mt-1">Qdrant vector engine</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine-Specific Retrieval Verification Tool -->
+                    <div class="glass-panel mb-4">
+                        <h5 class="fw-bold text-white mb-2"><i class="bi bi-search text-info me-2"></i>Machine-Specific Retrieval Tester</h5>
+                        <p class="text-muted small mb-3">Test retrieval isolation to confirm that searching manuals for one machine strictly never returns passages from other machines.</p>
+                        
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label  small">Select Target Machine</label>
+                                <select id="kb-search-machine-select" class="form-select form-select-glass">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label  small">Technical Question or Search Term</label>
+                                <input type="text" id="kb-search-query-input" class="form-control form-control-glass" placeholder="e.g. Spindle bearing replacement torque...">
+                            </div>
+                            <div class="col-md-2">
+                                <button id="btn-kb-test-search" class="btn btn-primary-glass w-100">
+                                    <i class="bi bi-search me-1"></i>Search Qdrant
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="kb-search-results-container" class="mt-3"></div>
+                    </div>
+
+                    <!-- Failed Indexing Records Table -->
+                    <div class="glass-panel mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-white mb-0">
+                                <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Failed Indexing Records &amp; Error Handling
+                            </h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Manual Document</th>
+                                        <th>Revision</th>
+                                        <th>Failure Reason / Diagnosis</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="kb-failed-records-body">
+                                    <tr><td colspan="5" class="text-center text-muted py-3">No failed indexing records.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 8: Product Type Management (Phase 2 Preparation)
+                     ================================================================== -->
+                <section id="module-product-types" class="dashboard-module-view d-none">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-box-seam-fill text-info"></i> Product Type Management
+                            </h2>
+                            <p class="section-subtitle">Catalog of manufactured industrial product types registered for the Phase 2 visual inspection challenge.</p>
+                        </div>
+                        <button class="btn btn-primary-glass" data-bs-toggle="modal" data-bs-target="#addProductTypeModal">
+                            <i class="bi bi-plus-circle"></i> Register Product Type
+                        </button>
+                    </div>
+
+                    <div class="glass-panel">
+                        <div class="table-responsive">
+                            <table class="table-glass">
+                                <thead>
+                                    <tr>
+                                        <th>Product Code</th>
+                                        <th>Product Name</th>
+                                        <th>Specification / Description</th>
+                                        <th>Inspection Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="product-types-table-body">
+                                    <tr><td colspan="5" class="text-center text-muted py-3">Loading product types...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================
+                     MODULE 7: Settings & Profile
+                     ================================================================== -->
+                <section id="module-settings" class="dashboard-module-view d-none">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">
+                                <i class="bi bi-sliders text-info"></i> System Settings &amp; Admin Profile
+                            </h2>
+                            <p class="section-subtitle">Manage administrative profile settings and Django API integration parameters.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="glass-panel">
+                                <h5 class="fw-bold text-white mb-3"><i class="bi bi-person-circle text-info me-2"></i>Administrator Profile</h5>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Full Name</label>
+                                    <input type="text" class="form-control form-control-glass" value="Lisha K G" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Administrator Email</label>
+                                    <input type="email" class="form-control form-control-glass" value="admin@manufacturing.com" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Assigned Privilege Tier</label>
+                                    <input type="text" class="form-control form-control-glass" value="FULL ADMIN ACCESS" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="glass-panel">
+                                <h5 class="fw-bold text-white mb-3"><i class="bi bi-hdd-network text-info me-2"></i>Backend REST API Configuration</h5>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Django REST API Base URL</label>
+                                    <input type="text" class="form-control form-control-glass" value="http://localhost:8000/api" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Token Storage Mechanism</label>
+                                    <input type="text" class="form-control form-control-glass" value="sessionStorage (mma_auth_session)" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Database Status (MySQL/SQLite)</label>
+                                    <div class="fw-bold" id="settings-db-status">Checking...</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label  small">Vector Database Status (Qdrant)</label>
+                                    <div class="fw-bold" id="settings-qdrant-status">Checking...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         Add Machine Modal
+         ========================================================================== -->
+    <div class="modal fade modal-glass" id="addMachineModal" tabindex="-1" aria-labelledby="addMachineModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="addMachineModalLabel">
+                        <i class="bi bi-plus-circle text-info me-2"></i>Register Industrial Machine
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="add-machine-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label  small">Equipment Name *</label>
+                            <input type="text" name="machineName" class="form-control form-control-glass" placeholder="e.g. CNC Milling Center 5-Axis" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Model Specification *</label>
+                            <input type="text" name="machineModel" class="form-control form-control-glass" placeholder="e.g. Haas UMC-750" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Serial Number *</label>
+                            <input type="text" name="serialNumber" class="form-control form-control-glass" placeholder="e.g. SN-HAAS-2024-88" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Plant Department *</label>
+                            <input type="text" name="department" class="form-control form-control-glass" placeholder="e.g. Precision Machining Division" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Initial Operational Status</label>
+                            <select name="status" class="form-select form-select-glass">
+                                <option value="operational">Operational</option>
+                                <option value="maintenance">Under Maintenance</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-glass">Register Equipment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin Dashboard Scripts -->
+    <script src="../assets/js/api.js"></script>
+    <script src="../../assets/js/knowledge-gap-workflow.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/machines.js"></script>
+    <script src="../assets/js/manuals.js"></script>
+
+    <!-- View Machine Modal -->
+    <div class="modal fade modal-glass" id="viewMachineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-info-circle text-info me-2"></i>Machine Specifications</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="viewMachineModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Machine Modal -->
+    <div class="modal fade modal-glass" id="editMachineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square text-info me-2"></i>Edit Equipment Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="edit-machine-form">
+                    <div class="modal-body">
+                        <input type="hidden" name="edit_id">
+                        <div class="mb-3">
+                            <label class="form-label  small">Equipment Name *</label>
+                            <input type="text" name="edit_name" class="form-control form-control-glass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Model Specification *</label>
+                            <input type="text" name="edit_model" class="form-control form-control-glass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Manufacturer</label>
+                            <input type="text" name="edit_manufacturer" class="form-control form-control-glass">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Department / Location</label>
+                            <input type="text" name="edit_department" class="form-control form-control-glass">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Serial Number</label>
+                            <input type="text" name="edit_serial" class="form-control form-control-glass">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Operational Status</label>
+                            <select name="edit_status" class="form-select form-select-glass">
+                                <option value="operational">Operational</option>
+                                <option value="maintenance">Under Maintenance</option>
+                                <option value="offline">Offline</option>
+                                <option value="deactivated">Deactivated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-glass">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade modal-glass" id="addUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-plus text-info me-2"></i>Provision New User</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="create-user-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label  small">Username *</label>
+                            <input type="text" name="username" class="form-control form-control-glass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Email Address *</label>
+                            <input type="email" name="email" class="form-control form-control-glass" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Role *</label>
+                            <select name="role" class="form-select form-select-glass" required>
+                                <option value="engineer">Engineer</option>
+                                <option value="supervisor">Supervisor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Department / Shift</label>
+                            <input type="text" name="department" class="form-control form-control-glass" placeholder="e.g. CNC Operations">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Password</label>
+                            <input type="password" name="password" class="form-control form-control-glass" placeholder="Default: password123">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-glass">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Type Modal (Phase 2 Preparation) -->
+    <div class="modal fade modal-glass" id="addProductTypeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-box-seam text-info me-2"></i>Register Product Type</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="add-product-type-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label  small">Product Code *</label>
+                            <input type="text" name="code" class="form-control form-control-glass" placeholder="e.g. PT-TURBINE-01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Product Name *</label>
+                            <input type="text" name="name" class="form-control form-control-glass" placeholder="e.g. Titanium Compressor Blade" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label  small">Description</label>
+                            <textarea name="description" class="form-control form-control-glass" rows="3" placeholder="Component specifications and visual tolerance criteria..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-glass">Register Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         MODAL: ADMIN PDF REVIEW & INGESTION GOVERNANCE
+         ============================================================ -->
+    <div class="modal fade modal-glass" id="adminPdfReviewModal" tabindex="-1" aria-labelledby="adminPdfReviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded p-2 bg-warning-subtle text-warning">
+                            <i class="bi bi-file-earmark-pdf-fill fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fs-6 fw-bold mb-0 text-white" id="adminPdfReviewModalLabel">Technical PDF Review &amp; Ingestion Governance</h5>
+                            <small class="text-muted" id="adminModalRequestId">Request ID: KGR-1044</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <!-- Document Info & Metadata Card -->
+                    <div class="p-3 rounded mb-3" style="background: rgba(30, 24, 20, 0.85); border: 1px solid var(--lux-panel-border);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-file-earmark-pdf-fill fs-1 text-danger"></i>
+                                <div>
+                                    <h6 class="fw-bold text-white mb-1" id="adminReviewPdfName">ACS-100-Drive-Motor-Torque-Calibration-Rev2.pdf</h6>
+                                    <div class="text-muted small" id="adminReviewPdfMeta">
+                                        Size: 3.25 MB &bull; Submitted by: <strong class="text-white">Supervisor Elena Rostova</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge-gap pdf-submitted" id="adminReviewStatusBadge">PDF Submitted to Admin</span>
+                                <div class="text-muted small mt-1" id="adminReviewDate">Today at 10:45 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF Preview Area (Document Ingestion Profile) -->
+                    <div class="p-3 rounded mb-3 border border-secondary border-opacity-25 bg-dark">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-muted small text-uppercase fw-bold" style="font-size:0.7rem;">
+                                <i class="bi bi-file-text me-1 text-info"></i> PDF Structural Profile &amp; Extraction Health
+                            </span>
+                            <span class="badge bg-dark text-info border border-secondary" style="font-size:0.65rem;">PyMuPDF Verified</span>
+                        </div>
+                        <div class="row g-2 text-center text-sm-start font-monospace small">
+                            <div class="col-4">
+                                <div class="p-2 border border-secondary border-opacity-25 rounded bg-black">
+                                    <span class="text-muted d-block" style="font-size:0.68rem;">Format</span>
+                                    <span class="text-white fw-bold">PDF 1.7 (OCR)</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 border border-secondary border-opacity-25 rounded bg-black">
+                                    <span class="text-muted d-block" style="font-size:0.68rem;">Pages</span>
+                                    <span class="text-white fw-bold" id="adminReviewPages">18 Pages</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 border border-secondary border-opacity-25 rounded bg-black">
+                                    <span class="text-muted d-block" style="font-size:0.68rem;">Est. Chunks</span>
+                                    <span class="text-warning fw-bold" id="adminReviewChunks">114 Chunks</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Associated Field Engineer Context -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Related Field Engineer Question</label>
+                        <div class="p-3 rounded border border-warning border-opacity-30" style="background: rgba(245, 158, 11, 0.05);">
+                            <div class="small text-warning fw-bold mb-1" id="adminReviewEngineerInfo">
+                                Engineer: Dev Patel (ENG-104) &bull; Machine: Automated Conveyor Sorting System (ACS-100)
+                            </div>
+                            <p class="mb-0 text-white fw-semibold" id="adminReviewQuestionText">
+                                "Conveyor sorting drive motor torque sensor calibration and telemetry baud rate setting."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Supervisor Explanation Notes -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small text-uppercase fw-bold">Supervisor Investigation &amp; Submission Notes</label>
+                        <div class="p-3 rounded border border-secondary border-opacity-25 bg-dark">
+                            <p class="mb-0 text-white-50 small" id="adminReviewExplanationText">
+                                "Found OEM supplementary electrical manual from plant archive. Contains complete wiring schematic and 45 Nm torque calibration chart."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Indexing Progression Pipeline (Shown after Approval) -->
+                    <div class="d-none mb-3 p-3 rounded border border-primary border-opacity-30" id="adminIndexingTrackerBox" style="background: rgba(59, 130, 246, 0.05);">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-bold text-white">
+                                <i class="bi bi-cpu text-warning me-1"></i> Simulated Indexing &amp; Ingestion Pipeline
+                            </span>
+                            <span class="badge bg-dark border border-secondary text-info" id="adminPipelineStatusText">Processing...</span>
+                        </div>
+
+                        <!-- Progress Step Nodes -->
+                        <div class="indexing-pipeline-tracker">
+                            <div class="indexing-step-node completed" id="pipeNodeApproved">
+                                <div class="indexing-node-circle"><i class="bi bi-check"></i></div>
+                                <span class="indexing-node-label">Approved</span>
+                            </div>
+                            <div class="indexing-step-node active" id="pipeNodeProcessing">
+                                <div class="indexing-node-circle"><i class="bi bi-gear-wide-connected"></i></div>
+                                <span class="indexing-node-label">Processing</span>
+                            </div>
+                            <div class="indexing-step-node" id="pipeNodeIndexing">
+                                <div class="indexing-node-circle"><i class="bi bi-database"></i></div>
+                                <span class="indexing-node-label">Indexing</span>
+                            </div>
+                            <div class="indexing-step-node" id="pipeNodePublished">
+                                <div class="indexing-node-circle"><i class="bi bi-cloud-check"></i></div>
+                                <span class="indexing-node-label">Published</span>
+                            </div>
+                        </div>
+
+                        <div class="small text-muted text-center mt-2" style="font-size:0.75rem;">
+                            <em>[Frontend Simulation: Demonstrates document progression to 'Successfully Indexed' state before publishing]</em>
+                        </div>
+                    </div>
+
+                    <!-- Rejection Reason Input Box (Hidden by default, shown when Reject is clicked) -->
+                    <div class="d-none mb-3 p-3 rounded border border-danger border-opacity-40" id="adminRejectionBox" style="background: rgba(239, 68, 68, 0.06);">
+                        <label for="adminRejectionReasonInput" class="form-label text-danger small text-uppercase fw-bold">
+                            Rejection Reason (Required for Audit Trail)
+                        </label>
+                        <textarea id="adminRejectionReasonInput" class="form-control mb-2" rows="2" placeholder="Specify why this PDF cannot be approved (e.g. outdated revision, illegible scan, incorrect model)..."></textarea>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-sm btn-secondary-glass" id="btnCancelRejection">Cancel Rejection</button>
+                            <button type="button" class="btn btn-sm btn-danger" id="btnConfirmRejection">
+                                <i class="bi bi-x-circle me-1"></i> Confirm &amp; Return to Supervisor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-between" id="adminReviewModalFooter">
+                    <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Close</button>
+                    <div class="d-flex gap-2" id="adminDecisionButtons">
+                        <button type="button" class="btn btn-outline-danger" id="btnAdminRejectPdf">
+                            <i class="bi bi-x-circle me-1"></i> Reject PDF
+                        </button>
+                        <button type="button" class="btn btn-primary-glass" id="btnAdminApprovePdf">
+                            <i class="bi bi-check2-circle me-1"></i> Approve &amp; Ingest PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

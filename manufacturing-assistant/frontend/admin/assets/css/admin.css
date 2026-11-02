@@ -1,0 +1,518 @@
+/**
+ * admin.css
+ * Manufacturing Assistant - Admin Console
+ * EXACT RECREATION OF REFERENCE IMAGE 1:
+ * Deep Espresso/Charcoal Black + Antique Gold Luxury Theme
+ */
+
+@import url('../../../assets/css/luxury-theme.css');
+
+/* ============================================================
+   ADMIN LAYOUT ARCHITECTURE
+   ============================================================ */
+:root {
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 76px;
+    --topbar-height: 70px;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background-color: var(--lux-bg-base);
+}
+
+/* ============================================================
+   SHARED MODULE GLASS PANELS
+   ============================================================ */
+.glass-panel {
+    background: var(--lux-panel-bg) !important;
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(233, 185, 110, 0.1) !important;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(233, 185, 110, 0.4) !important;
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.section-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    letter-spacing: -0.02em;
+}
+
+.section-title i {
+    color: var(--lux-gold-warm) !important;
+}
+
+.section-subtitle {
+    font-size: 0.88rem;
+    color: var(--lux-text-muted) !important;
+    margin: 0.25rem 0 0 0;
+}
+
+/* ============================================================
+   TABLES (Matches Industrial Table from Image 1)
+   ============================================================ */
+.table-glass {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--lux-text-cream);
+    font-size: 0.88rem;
+}
+
+.table-glass thead th {
+    background: rgba(20, 16, 14, 0.6) !important;
+    color: var(--lux-text-muted) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    padding: 0.95rem 1.15rem !important;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.15) !important;
+    white-space: nowrap;
+}
+
+.table-glass tbody td {
+    padding: 1rem 1.15rem !important;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.06) !important;
+    vertical-align: middle;
+    color: var(--lux-text-cream) !important;
+}
+
+.table-glass tbody tr:hover td {
+    background: rgba(201, 154, 86, 0.05) !important;
+}
+
+/* Status Pills */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.02em;
+    background: rgba(20, 16, 14, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-pill.status-operational,
+.status-pill.status-active,
+.status-pill.status-completed {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+}
+
+.status-pill.status-operational::before,
+.status-pill.status-active::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 6px #10B981;
+}
+
+.status-pill.status-maintenance,
+.status-pill.status-pending,
+.status-pill.status-processing {
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+}
+
+.status-pill.status-maintenance::before,
+.status-pill.status-pending::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F59E0B;
+    box-shadow: 0 0 6px #F59E0B;
+}
+
+.status-pill.status-offline,
+.status-pill.status-failed {
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #FCA5A5;
+}
+
+.status-pill.status-offline::before,
+.status-pill.status-failed::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #EF4444;
+    box-shadow: 0 0 6px #EF4444;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary-glass {
+    background: linear-gradient(135deg, #E9B96E 0%, #C99A56 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 10px !important;
+    color: #140F0B !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    padding: 0.58rem 1.3rem !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 16px var(--lux-gold-glow) !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.btn-primary-glass:hover {
+    background: linear-gradient(135deg, #FFE8C2 0%, #E9B96E 100%) !important;
+    box-shadow: 0 6px 24px var(--lux-gold-glow-high) !important;
+    transform: translateY(-1px);
+    color: #0E0A08 !important;
+}
+
+.btn-secondary-glass {
+    background: rgba(28, 23, 20, 0.85) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 10px !important;
+    color: var(--lux-text-cream) !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    padding: 0.58rem 1.2rem !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-secondary-glass:hover {
+    background: rgba(201, 154, 86, 0.15) !important;
+    border-color: var(--lux-gold) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px var(--lux-gold-glow) !important;
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   FORMS & INPUTS
+   ============================================================ */
+.form-control-glass,
+.form-select-glass,
+.form-control,
+.form-select {
+    background-color: rgba(18, 14, 12, 0.85) !important;
+    border: 1px solid rgba(201, 154, 86, 0.25) !important;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+    font-size: 0.9rem !important;
+    padding: 0.65rem 1rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control-glass:focus,
+.form-select-glass:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lux-gold-warm) !important;
+    box-shadow: 0 0 0 3px var(--lux-gold-glow) !important;
+    outline: none !important;
+    background-color: rgba(24, 19, 16, 0.95) !important;
+}
+
+.form-control-glass::placeholder,
+.form-control::placeholder {
+    color: var(--lux-text-muted) !important;
+}
+
+.form-select-glass option,
+.form-select option {
+    background-color: #1A1411 !important;
+    color: var(--lux-text-cream) !important;
+}
+
+/* Modals */
+.modal-glass .modal-content,
+.modal-content {
+    background: rgba(22, 18, 15, 0.98) !important;
+    backdrop-filter: blur(28px) saturate(160%) !important;
+    border: 1px solid rgba(201, 154, 86, 0.35) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px var(--lux-gold-glow) !important;
+    color: var(--lux-text-cream) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(201, 154, 86, 0.15) !important;
+    padding: 1.25rem 1.5rem !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(201, 154, 86, 0.15) !important;
+    padding: 1.1rem 1.5rem !important;
+}
+
+.modal-title {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Upload Dropzone */
+.upload-dropzone {
+    border: 2px dashed rgba(201, 154, 86, 0.35) !important;
+    background: rgba(24, 19, 16, 0.5) !important;
+    border-radius: 14px !important;
+    padding: 2.5rem 1.5rem !important;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    border-color: var(--lux-gold-warm) !important;
+    background: rgba(201, 154, 86, 0.1) !important;
+    box-shadow: 0 0 25px var(--lux-gold-glow) !important;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    color: var(--lux-gold-warm) !important;
+    margin-bottom: 0.75rem;
+}
+
+/* Knowledge Base pipeline step cards */
+.pipeline-step-card {
+    background: rgba(22, 18, 15, 0.75) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 12px !important;
+    padding: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+}
+
+.pipeline-step-card.active {
+    border-color: var(--lux-gold-warm) !important;
+    background: rgba(201, 154, 86, 0.15) !important;
+    box-shadow: 0 0 16px var(--lux-gold-glow);
+}
+
+.pipeline-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(35, 28, 22, 0.8) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    color: var(--lux-gold-warm) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   HIGH-CONTRAST TYPOGRAPHY & VISIBILITY SYSTEM (WCAG AAA)
+   Fixes all invisible / dim fonts across cards, forms, tables & labels
+   ============================================================ */
+
+/* 1. Muted Text: boosted from dim grey to crisp, readable warm champagne-platinum */
+.text-muted,
+p.text-muted,
+span.text-muted,
+div.text-muted,
+small.text-muted,
+label.text-muted,
+.text-secondary,
+.small.text-muted,
+.text-white-50 {
+    color: #C8BFB5 !important;
+    opacity: 1 !important;
+}
+
+/* 2. Form Labels & Field Titles */
+.form-label,
+label.form-label,
+label {
+    color: #F5EBE0 !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.02em !important;
+    margin-bottom: 0.4rem !important;
+    display: inline-block !important;
+}
+
+label.text-muted,
+.form-label.text-muted {
+    color: #F5EBE0 !important;
+    font-weight: 600 !important;
+}
+
+/* 3. Input Placeholders */
+.form-control::placeholder,
+.form-control-glass::placeholder,
+input::placeholder,
+textarea::placeholder,
+::placeholder {
+    color: #A3998E !important;
+    opacity: 0.9 !important;
+}
+
+/* 4. Form Controls & Select Inputs */
+.form-control,
+.form-select,
+.form-control-glass,
+.form-select-glass {
+    color: #FFFFFF !important;
+    background-color: rgba(22, 17, 15, 0.92) !important;
+    border: 1px solid rgba(201, 154, 86, 0.3) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-control-glass:focus,
+.form-select-glass:focus {
+    border-color: #E9B96E !important;
+    box-shadow: 0 0 0 3px rgba(201, 154, 86, 0.25) !important;
+    color: #FFFFFF !important;
+    background-color: rgba(28, 22, 19, 0.98) !important;
+}
+
+.form-select option,
+.form-select-glass option,
+select option {
+    background-color: #1A1411 !important;
+    color: #FFFFFF !important;
+}
+
+/* 5. Subtitles & Explanatory Descriptions */
+.section-subtitle,
+.panel-subtitle,
+.card-subtitle,
+.lux-page-subtitle,
+p.small,
+p {
+    color: #C8BFB5 !important;
+    line-height: 1.55 !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: #FFFFFF !important;
+}
+
+/* 6. Alert & Notice Banners */
+.alert,
+.alert-info,
+.alert-primary {
+    background: rgba(35, 27, 21, 0.92) !important;
+    border: 1px solid rgba(201, 154, 86, 0.38) !important;
+    color: #F5EBE0 !important;
+    border-radius: 12px !important;
+}
+
+.alert i,
+.alert .bi {
+    color: #E9B96E !important;
+}
+
+/* 7. Dropzone Text */
+.upload-dropzone h6 {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.upload-dropzone p,
+.upload-dropzone small {
+    color: #C8BFB5 !important;
+}
+
+.upload-icon {
+    color: #E9B96E !important;
+}
+
+/* 8. Table Column Headers & Cells */
+.table-glass th,
+table th,
+.table th {
+    color: #B0A69C !important;
+    font-weight: 700 !important;
+}
+
+.table-glass td,
+table td,
+.table td {
+    color: #F0E7DD !important;
+}
+
+/* ============================================================
+   RESPONSIVE SPACING & PADDING ADJUSTMENTS (CSS-ONLY)
+   ============================================================ */
+@media (max-width: 768px) {
+    .glass-panel {
+        padding: 1.25rem 1.1rem !important;
+        border-radius: 14px !important;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .upload-dropzone {
+        padding: 1.75rem 1rem !important;
+    }
+    .pipeline-step-card {
+        padding: 0.95rem !important;
+        gap: 0.75rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .glass-panel {
+        padding: 1rem 0.85rem !important;
+        border-radius: 12px !important;
+    }
+    .btn-primary-glass,
+    .btn-secondary-glass {
+        padding: 0.5rem 0.95rem !important;
+        font-size: 0.84rem !important;
+    }
+    .table-glass thead th,
+    .table-glass tbody td {
+        padding: 0.75rem 0.85rem !important;
+    }
+}

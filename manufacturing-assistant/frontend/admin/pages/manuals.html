@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Assistant | Admin Console</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/luxury-theme.css">
+    <!-- Custom Admin Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand text-decoration-none d-flex align-items-center gap-2">
+                    <div class="sidebar-brand-icon">
+                        <i class="bi bi-cpu-fill"></i>
+                    </div>
+                    <div class="lh-1">
+                        <div class="fw-bold text-white small">Manufacturing Assistant</div>
+                        <div class="role-badge-pill role-badge-admin mt-1" style="font-size: 0.62rem; padding: 0.12rem 0.45rem;">ADMIN CONSOLE</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main Console</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard Home</span>
+                </a>
+                <a href="machines.html" class="sidebar-link">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    <span>Machines</span>
+                    <span class="badge-count">24</span>
+                </a>
+                <a href="manuals.html" class="sidebar-link active">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    <span>Manuals &amp; Docs</span>
+                    <span class="badge-count">68</span>
+                </a>
+
+                <div class="nav-section-label mt-3">Shortcuts</div>
+                <a href="dashboard.html#users" class="sidebar-link">
+                    <i class="bi bi-people-fill"></i>
+                    <span>User Management</span>
+                </a>
+                <a href="dashboard.html#ai-kb" class="sidebar-link">
+                    <i class="bi bi-database-fill-gear"></i>
+                    <span>AI Knowledge Base</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout btn-logout-trigger w-100 justify-content-center">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <!-- Topbar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div class="topbar-breadcrumbs d-none d-md-block">
+                        <a href="dashboard.html" class="text-decoration-none text-muted">Console</a> / <span class="current">Technical Manuals</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-status-indicator d-none d-sm-flex">
+                        <span class="status-dot"></span>
+                        <span>Django REST API Connected</span>
+                    </div>
+
+                    <div class="user-profile-badge">
+                        <div class="user-avatar-sm" id="topbar-user-avatar">A</div>
+                        <div class="d-none d-md-block">
+                            <div class="fw-semibold lh-1" id="topbar-user-email">admin@enterprise.com</div>
+                            <span class="role-pill" id="topbar-user-role">ADMIN</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="admin-content">
+                <div id="manuals-notice-container"></div>
+
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class="bi bi-file-earmark-pdf-fill text-danger"></i> Technical Manual Management
+                        </h2>
+                        <p class="section-subtitle">Ingest, process, and inspect PDF manuals for structure-aware AI retrieval.</p>
+                    </div>
+                </div>
+
+                <!-- PDF Uploader Card -->
+                <div class="glass-panel mb-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-cloud-arrow-up text-info me-2"></i>Upload Technical Manual (PDF)</h5>
+                    
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label  small mb-1">Target Machine</label>
+                            <select id="upload-machine-select" class="form-select form-select-glass">
+                                <option value="MCH-001">Haas UMC-750 5-Axis Milling Center</option>
+                                <option value="MCH-002">Schuler ABL-500 Hydraulic Stamping Press</option>
+                                <option value="MCH-003">Fanuc ARC Mate 120iD Robotic Cell</option>
+                                <option value="MCH-004">Trumpf TruLaser 3030 Fiber Laser</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label  small mb-1">Manual Category</label>
+                            <select class="form-select form-select-glass">
+                                <option>Operator &amp; Maintenance Manual</option>
+                                <option>Electrical Schematic &amp; Wiring</option>
+                                <option>Troubleshooting &amp; Error Codes</option>
+                                <option>Safety Protocol &amp; Compliance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="upload-dropzone" id="manual-dropzone">
+                        <input type="file" id="manual-file-input" accept=".pdf" class="d-none">
+                        <i class="bi bi-file-earmark-arrow-up upload-icon"></i>
+                        <h6 class="text-white fw-bold mb-1">Drag and drop technical manual PDF here, or click to browse</h6>
+                        <p class="text-muted small mb-0">Supported format: PDF only &bull; Max size: 50 MB</p>
+                        <div id="selected-file-name"></div>
+                    </div>
+
+                    <div class="text-end mt-3">
+                        <button id="start-upload-btn" class="btn btn-primary-glass" disabled>
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i>Upload &amp; Trigger AI Ingestion
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manuals Registry -->
+                <div class="glass-panel">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-journals text-info me-2"></i>Ingested Technical Documents</h5>
+                    <div class="table-responsive">
+                        <table class="table-glass">
+                            <thead>
+                                <tr>
+                                    <th>Document Title &amp; File</th>
+                                    <th>Target Equipment</th>
+                                    <th>Pages</th>
+                                    <th>Chunks</th>
+                                    <th>AI Index Status</th>
+                                    <th>Uploaded</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manuals-table-body">
+                                <!-- Populated dynamically by manuals.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin Scripts -->
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/manuals.js"></script>
+</body>
+</html>
+

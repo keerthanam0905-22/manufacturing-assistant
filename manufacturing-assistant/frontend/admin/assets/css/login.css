@@ -1,0 +1,457 @@
+/**
+ * login.css
+ * Styling for Manufacturing Manual Intelligence Assistant Common Login Portal
+ * Aesthetic: Premium Industrial Glassmorphism (Navy, White, Restrained Blue Accents)
+ */
+
+:root {
+    --color-bg-deep: #0a0f1d;
+    --color-bg-navy: #0f172a;
+    --color-navy-card: rgba(15, 23, 42, 0.72);
+    --color-card-border: rgba(255, 255, 255, 0.14);
+    --color-card-inner-glow: rgba(255, 255, 255, 0.08);
+
+    --color-accent-blue: #2563eb;
+    --color-accent-blue-hover: #1d4ed8;
+    --color-accent-glow: rgba(37, 99, 235, 0.35);
+    --color-accent-cyan: #38bdf8;
+
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #94a3b8;
+    --color-text-muted: #64748b;
+
+    --color-input-bg: rgba(15, 23, 42, 0.65);
+    --color-input-border: rgba(255, 255, 255, 0.18);
+    --color-input-focus: #3b82f6;
+
+    --color-danger: #f87171;
+    --color-danger-bg: rgba(239, 68, 68, 0.15);
+    --color-danger-border: rgba(239, 68, 68, 0.3);
+
+    --color-success: #34d399;
+    --color-success-bg: rgba(16, 185, 129, 0.15);
+    --color-success-border: rgba(16, 185, 129, 0.3);
+
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-card: 20px;
+    --radius-input: 10px;
+}
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-family);
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Full-screen Video Background & Fallback
+   ========================================================================== */
+.video-bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+    /* Industrial dark navy fallback background */
+    background: radial-gradient(ellipse at 50% 20%, #1e293b 0%, #0f172a 50%, #060913 100%);
+    background-color: var(--color-bg-deep);
+}
+
+#bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Subtle Dark Navy Overlay for optimal card contrast without hiding video */
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(10, 15, 29, 0.42);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Layout Wrapper
+   ========================================================================== */
+.login-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Glassmorphism Card
+   ========================================================================== */
+.glass-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--color-navy-card);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 var(--color-card-inner-glow);
+    padding: 2.75rem 2.25rem 2.25rem;
+    position: relative;
+    overflow: hidden;
+    animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle top edge glow on card */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), transparent);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Header & Typography
+   ========================================================================== */
+.brand-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--color-accent-cyan);
+    font-size: 1.75rem;
+    box-shadow: 0 8px 20px -4px var(--color-accent-glow);
+    transition: transform 0.3s ease;
+}
+
+.brand-badge:hover {
+    transform: rotate(5deg) scale(1.04);
+}
+
+.brand-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.brand-subtitle {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Form Controls & Elements
+   ========================================================================== */
+.form-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.45rem;
+    display: inline-block;
+    letter-spacing: 0.01em;
+}
+
+.required-indicator {
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+.input-group {
+    border-radius: var(--radius-input);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.input-group-text {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--color-input-border);
+    border-right: none;
+    color: var(--color-text-secondary);
+    border-top-left-radius: var(--radius-input);
+    border-bottom-left-radius: var(--radius-input);
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--color-input-bg) !important;
+    border: 1px solid var(--color-input-border) !important;
+    color: var(--color-text-primary) !important;
+    font-size: 0.92rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-input);
+    transition: all 0.2s ease;
+}
+
+.input-group > .form-control,
+.input-group > .form-select {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: none !important;
+}
+
+.form-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+/* Select element styling & readable dark options */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    cursor: pointer;
+}
+
+.form-select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 0.5rem;
+}
+
+/* Focus and focus-visible indicators */
+.form-control:focus,
+.form-select:focus,
+.btn-password-toggle:focus-visible {
+    border-color: var(--color-input-focus) !important;
+    box-shadow: 0 0 0 3px var(--color-accent-glow) !important;
+    outline: none !important;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--color-input-focus);
+    color: var(--color-accent-cyan);
+}
+
+/* Show/Hide Password Toggle Button */
+.btn-password-toggle {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--color-input-border);
+    border-left: none;
+    color: var(--color-text-secondary);
+    border-top-right-radius: var(--radius-input);
+    border-bottom-right-radius: var(--radius-input);
+    padding: 0.65rem 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-password-toggle:hover {
+    background: rgba(51, 65, 85, 0.85);
+    color: var(--color-text-primary);
+}
+
+/* ==========================================================================
+   Validation & Alerts
+   ========================================================================== */
+.invalid-feedback {
+    display: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-danger);
+    margin-top: 0.4rem;
+    padding-left: 0.2rem;
+}
+
+.is-invalid ~ .invalid-feedback,
+.input-group.is-invalid + .invalid-feedback {
+    display: block;
+}
+
+.input-group.is-invalid .form-control,
+.input-group.is-invalid .form-select,
+.input-group.is-invalid .input-group-text,
+.input-group.is-invalid .btn-password-toggle {
+    border-color: var(--color-danger) !important;
+}
+
+.input-group.is-invalid:focus-within {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
+}
+
+/* Alert Banner Component */
+.alert {
+    border-radius: var(--radius-input);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+    border-width: 1px;
+    border-style: solid;
+    backdrop-filter: blur(10px);
+}
+
+.alert-danger {
+    background-color: var(--color-danger-bg);
+    border-color: var(--color-danger-border);
+    color: #fecaca;
+}
+
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #fde68a;
+}
+
+.alert-success {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
+    color: #a7f3d0;
+}
+
+.alert-info {
+    background-color: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.3);
+    color: #bae6fd;
+}
+
+/* ==========================================================================
+   Login Button & Loading States
+   ========================================================================== */
+.login-submit-btn {
+    background: linear-gradient(135deg, var(--color-accent-blue) 0%, #1e40af 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-input);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    letter-spacing: 0.02em;
+    box-shadow: 
+        0 4px 14px 0 var(--color-accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    cursor: pointer;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #3b82f6 0%, var(--color-accent-blue) 100%);
+    transform: translateY(-1.5px);
+    box-shadow: 
+        0 6px 20px 0 rgba(37, 99, 235, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.login-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px 0 var(--color-accent-glow);
+}
+
+.login-submit-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.5), 0 4px 14px 0 var(--color-accent-glow);
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   Footer Security Note
+   ========================================================================== */
+.card-footer-note {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 576px) {
+    .glass-card {
+        padding: 2rem 1.4rem 1.6rem;
+        border-radius: 16px;
+        margin: 0.5rem;
+    }
+
+    .brand-title {
+        font-size: 1.18rem;
+    }
+
+    .brand-badge {
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
+        border-radius: 12px;
+    }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    /* FIX: pause the video instead of hiding it — keeps the background visible
+       without motion. JS also checks this and calls video.pause(). */
+    #bg-video {
+        animation-play-state: paused !important;
+    }
+
+    .video-bg-wrapper {
+        background: radial-gradient(ellipse at 50% 30%, #1e293b 0%, #0f172a 60%, #060913 100%) !important;
+    }
+
+    .glass-card {
+        animation: none !important;
+    }
+
+    .login-submit-btn,
+    .brand-badge {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+

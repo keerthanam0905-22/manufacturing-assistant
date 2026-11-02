@@ -1,0 +1,1208 @@
+/**
+ * luxury-theme.css
+ * Manufacturing Manual Intelligence Assistant - Design System
+ * EXACT RECREATION OF REFERENCE IMAGE 1:
+ * Deep Espresso/Charcoal Black + Industrial Skyline + Fluid Golden Ribbon Waves + Antique Gold
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    /* === Reference Image Color Palette === */
+    --lux-bg-base:        #0E0C0A;   /* Deepest background */
+    --lux-bg-elevated:    #161311;   /* Sidebar & container base */
+    --lux-panel-bg:       rgba(28, 24, 21, 0.85); /* Semi-transparent panel */
+    --lux-panel-border:   rgba(201, 154, 86, 0.22); /* Fine golden border */
+    --lux-card-bg:        linear-gradient(165deg, rgba(34, 29, 25, 0.90) 0%, rgba(20, 17, 14, 0.95) 100%);
+    
+    /* Golden Accents */
+    --lux-gold:           #C99A56;   /* Antique Gold */
+    --lux-gold-warm:      #E9B96E;   /* Bright Warm Gold */
+    --lux-gold-light:     #FFE8C2;   /* Highlight / Shimmer */
+    --lux-gold-glow:      rgba(201, 154, 86, 0.28);
+    --lux-gold-glow-high: rgba(233, 185, 110, 0.45);
+    --lux-gold-subtle:    rgba(201, 154, 86, 0.12);
+
+    /* Typography Hierarchy */
+    --lux-text-white:     #FFFFFF;   /* Metric numbers, primary titles */
+    --lux-text-cream:     #F5EBE0;   /* Subheadings, active text */
+    --lux-text-body:      #E8D5B5;   /* General readable content */
+    --lux-text-muted:     #8C8178;   /* Secondary labels, breadcrumbs */
+    --lux-text-dim:       #6B625B;   /* Very subtle labels */
+
+    /* Status Accents (Strictly Functional) */
+    --lux-status-success:     #10B981;
+    --lux-status-success-bg:  rgba(16, 185, 129, 0.15);
+    --lux-status-success-bdr: rgba(16, 185, 129, 0.35);
+
+    --lux-status-warning:     #F59E0B;
+    --lux-status-warning-bg:  rgba(245, 158, 11, 0.15);
+    --lux-status-warning-bdr: rgba(245, 158, 11, 0.35);
+
+    --lux-status-danger:      #EF4444;
+    --lux-status-danger-bg:   rgba(239, 68, 68, 0.15);
+    --lux-status-danger-bdr:  rgba(239, 68, 68, 0.35);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Global Measurements */
+    --sidebar-width: 250px;
+    --topbar-height: 70px;
+
+    /* Backward-compatibility aliases */
+    --espresso:           var(--lux-bg-base);
+    --charcoal:           #080605;
+    --chocolate:          #181412;
+    --chocolate-dark:     #120E0C;
+    --champagne:          var(--lux-text-body);
+    --cream:              var(--lux-text-cream);
+    --gold:               var(--lux-gold);
+    --gold-warm:          var(--lux-gold-warm);
+    --gold-border:        var(--lux-panel-border);
+    --glass-bg:           var(--lux-panel-bg);
+    --gold-glow:          var(--lux-gold-glow);
+    --muted-grey:         var(--lux-text-muted);
+}
+
+/* ============================================================
+   1. GLOBAL RESET & ATMOSPHERIC BACKGROUND
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--lux-bg-base) !important;
+    color: var(--lux-text-body);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Atmospheric Horizon & Gold Glows */
+body {
+    background-color: var(--lux-bg-base) !important;
+    background-image: 
+        radial-gradient(ellipse 90% 40% at 50% 100%, rgba(201, 154, 86, 0.18) 0%, rgba(56, 42, 35, 0.12) 40%, transparent 80%),
+        radial-gradient(ellipse 40% 30% at 15% 95%, rgba(233, 185, 110, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(201, 154, 86, 0.12) 0%, transparent 70%);
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Fixed Bottom Industrial Skyline & Golden Ribbon Waves */
+.lux-skyline-backdrop {
+    display: none !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(201, 154, 86, 0.25);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lux-gold);
+}
+
+/* ============================================================
+   2. TOPBAR (Matches Image 1 Exact Header)
+   ============================================================ */
+.admin-topbar,
+.lux-topbar {
+    height: var(--topbar-height);
+    background: rgba(14, 12, 10, 0.92) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--lux-panel-border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.sidebar-toggle-btn {
+    background: rgba(30, 25, 22, 0.8) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    color: var(--lux-gold-warm) !important;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: rgba(201, 154, 86, 0.2) !important;
+    border-color: var(--lux-gold) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px var(--lux-gold-glow);
+}
+
+.topbar-breadcrumbs {
+    font-size: 0.92rem;
+    color: var(--lux-text-muted);
+}
+.topbar-breadcrumbs span.current {
+    color: var(--lux-text-cream);
+    font-weight: 600;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Pill: System Online */
+.system-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    background: rgba(24, 20, 18, 0.85) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    color: var(--lux-text-cream) !important;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--lux-status-success);
+    box-shadow: 0 0 8px var(--lux-status-success);
+    display: inline-block;
+}
+
+/* User Pill Capsule */
+.user-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 1rem 0.35rem 0.45rem;
+    background: rgba(24, 20, 18, 0.85);
+    border: 1px solid var(--lux-panel-border);
+    border-radius: 30px;
+    color: var(--lux-text-cream);
+    font-size: 0.86rem;
+}
+
+.user-avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #E8D5B5;
+    color: #14100D;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--lux-gold);
+}
+
+.role-pill {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    background: rgba(201, 154, 86, 0.18);
+    border: 1px solid rgba(201, 154, 86, 0.35);
+    color: var(--lux-gold-warm);
+}
+
+/* Sign out pill button */
+.btn-signout-unified,
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    background: rgba(30, 24, 20, 0.7) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    border-radius: 10px;
+    color: var(--lux-text-cream) !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-signout-unified:hover,
+.btn-logout:hover {
+    background: rgba(201, 154, 86, 0.2) !important;
+    border-color: var(--lux-gold) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px var(--lux-gold-glow);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   3. SIDEBAR (Matches Image 1 Exact Left Navigation)
+   ============================================================ */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background: rgba(18, 15, 13, 0.96) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-right: 1px solid var(--lux-panel-border) !important;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 110;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-header {
+    height: var(--topbar-height);
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--lux-panel-border);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none !important;
+}
+
+/* Glowing Gold Gear Icon Box */
+.sidebar-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(201, 154, 86, 0.3) 0%, rgba(35, 28, 22, 0.8) 100%) !important;
+    border: 1px solid rgba(233, 185, 110, 0.6) !important;
+    color: var(--lux-gold-warm) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    box-shadow: 0 0 18px var(--lux-gold-glow);
+    flex-shrink: 0;
+}
+
+.sidebar-brand-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--lux-gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.nav-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--lux-text-muted);
+    padding: 0.85rem 0.75rem 0.35rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.72rem 1rem;
+    color: var(--lux-text-muted) !important;
+    text-decoration: none !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.sidebar-link i {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+    color: var(--lux-text-muted);
+    transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: var(--lux-text-cream) !important;
+    background: rgba(201, 154, 86, 0.1) !important;
+    border-color: rgba(201, 154, 86, 0.15) !important;
+}
+
+.sidebar-link:hover i {
+    color: var(--lux-gold-warm);
+}
+
+/* Active Navigation Item (Luminous Gold Gradient Pill from Image 1) */
+.sidebar-link.active {
+    color: #ffffff !important;
+    background: linear-gradient(90deg, rgba(201, 154, 86, 0.38) 0%, rgba(138, 96, 43, 0.25) 55%, rgba(45, 34, 27, 0.1) 100%) !important;
+    border: 1px solid rgba(233, 185, 110, 0.55) !important;
+    box-shadow: 0 0 20px rgba(201, 154, 86, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    font-weight: 600;
+}
+
+.sidebar-link.active i {
+    color: var(--lux-gold-warm) !important;
+}
+
+.sidebar-link .badge-count {
+    margin-left: auto;
+    background: rgba(30, 24, 20, 0.8);
+    color: var(--lux-gold-warm);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 12px;
+    border: 1px solid var(--lux-panel-border);
+}
+
+.sidebar-footer {
+    padding: 1.25rem 1rem;
+    border-top: 1px solid var(--lux-panel-border);
+    background: rgba(14, 12, 10, 0.6);
+}
+
+/* ============================================================
+   4. MAIN CONTENT & SECTION HEADERS
+   ============================================================ */
+.admin-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.admin-content {
+    padding: 2rem 2.25rem 5rem 2.25rem;
+    flex: 1;
+}
+
+/* Operations Overview Title with Left Vertical Gold Accent Line */
+.lux-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.lux-title-group {
+    border-left: 3.5px solid var(--lux-gold-warm);
+    padding-left: 14px;
+}
+
+.lux-page-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.lux-page-subtitle {
+    font-size: 0.88rem;
+    color: var(--lux-text-muted);
+    margin: 0.35rem 0 0 0;
+}
+
+/* Action Buttons */
+.btn-upload-manual {
+    background: rgba(28, 23, 20, 0.8) !important;
+    border: 1px solid var(--lux-panel-border) !important;
+    color: var(--lux-text-cream) !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.58rem 1.25rem;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-upload-manual:hover {
+    background: rgba(201, 154, 86, 0.15) !important;
+    border-color: var(--lux-gold) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px var(--lux-gold-glow);
+}
+
+.btn-add-equipment {
+    background: linear-gradient(135deg, #E9B96E 0%, #C99A56 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #140F0B !important;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.58rem 1.35rem;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 16px var(--lux-gold-glow);
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-add-equipment:hover {
+    background: linear-gradient(135deg, #FFE8C2 0%, #E9B96E 100%) !important;
+    box-shadow: 0 6px 24px var(--lux-gold-glow-high);
+    transform: translateY(-1px);
+    color: #0E0A08 !important;
+}
+
+/* ============================================================
+   5. THE 4 KPI CARDS (Matching Image 1 Exactly)
+   ============================================================ */
+.kpi-row-exact {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.lux-kpi-card {
+    background: var(--lux-card-bg);
+    border: 1px solid var(--lux-panel-border);
+    border-radius: 16px;
+    padding: 1.35rem 1.45rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 142px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(233, 185, 110, 0.12);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.lux-kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(233, 185, 110, 0.5);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55), 0 0 24px var(--lux-gold-glow);
+}
+
+.kpi-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Glowing Circular Icon Box */
+.kpi-icon-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(201, 154, 86, 0.12);
+    border: 1px solid rgba(201, 154, 86, 0.35);
+    color: var(--lux-gold-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 0 12px rgba(201, 154, 86, 0.15);
+    flex-shrink: 0;
+}
+
+.kpi-text-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-metric-title {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--lux-text-muted);
+    margin: 0 0 2px 0;
+}
+
+.kpi-metric-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+/* Trend indicator subtext */
+.kpi-trend-pill {
+    font-size: 0.78rem;
+    margin-top: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 500;
+    z-index: 2;
+    position: relative;
+}
+
+.kpi-trend-pill.up {
+    color: #10B981;
+}
+
+.kpi-trend-pill.neutral {
+    color: var(--lux-text-muted);
+}
+
+/* Pinned Wave Curve SVG at bottom of KPI Card */
+.kpi-wave-graphic,
+.stat-card-wave {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 44px;
+    background-image: url('../images/card-wave.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* ============================================================
+   6. LOWER SECTION: TWO PANELS GRID (Active Machinery & Recent Activities)
+   ============================================================ */
+.lux-modules-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.lux-panel {
+    background: var(--lux-panel-bg);
+    border: 1px solid var(--lux-panel-border);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(233, 185, 110, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.lux-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.12);
+}
+
+.lux-panel-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.lux-panel-title i {
+    color: var(--lux-gold-warm);
+    font-size: 1.25rem;
+}
+
+.lux-panel-link {
+    color: var(--lux-gold-warm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color 0.2s ease;
+}
+
+.lux-panel-link:hover {
+    color: #FFE8C2;
+}
+
+/* Table: Active Plant Machinery */
+.lux-table-wrapper {
+    padding: 0 0.5rem 0.75rem 0.5rem;
+    overflow-x: auto;
+}
+
+.lux-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--lux-text-cream);
+    font-size: 0.88rem;
+}
+
+.lux-table thead th {
+    color: var(--lux-text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.12);
+    white-space: nowrap;
+}
+
+.lux-table tbody td {
+    padding: 1.05rem 1.25rem;
+    border-bottom: 1px solid rgba(201, 154, 86, 0.06);
+    vertical-align: middle;
+}
+
+.lux-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.lux-table tbody tr:hover td {
+    background: rgba(201, 154, 86, 0.04);
+}
+
+.equipment-id-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.machine-thumbnail {
+    width: 44px;
+    height: 38px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #1C1714;
+    border: 1px solid var(--lux-panel-border);
+}
+
+.equipment-code {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/* Operational / Maintenance Status Pills */
+.status-pill-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(20, 16, 14, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-pill-dark.operational {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+}
+
+.status-pill-dark.operational .status-dot {
+    background-color: #10B981;
+    box-shadow: 0 0 6px #10B981;
+}
+
+.status-pill-dark.maintenance {
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+}
+
+.status-pill-dark.maintenance .status-dot {
+    background-color: #F59E0B;
+    box-shadow: 0 0 6px #F59E0B;
+}
+
+/* Timeline: Recent Activities */
+.timeline-stream {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    position: relative;
+}
+
+/* Vertical Gold Connecting Track */
+.timeline-stream::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    bottom: 2rem;
+    left: 2.25rem;
+    width: 1.5px;
+    background: rgba(201, 154, 86, 0.25);
+    z-index: 1;
+}
+
+.timeline-event-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Circular Node Icon Container */
+.timeline-node-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #181412;
+    border: 1px solid var(--lux-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(201, 154, 86, 0.2);
+}
+
+.timeline-node-circle.green {
+    border-color: #10B981;
+    color: #10B981;
+}
+
+.timeline-node-circle.blue {
+    border-color: #38BDF8;
+    color: #38BDF8;
+}
+
+.timeline-node-circle.gold {
+    border-color: var(--lux-gold-warm);
+    color: var(--lux-gold-warm);
+}
+
+.timeline-node-circle.grey {
+    border-color: var(--lux-text-muted);
+    color: var(--lux-text-muted);
+}
+
+.timeline-event-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.timeline-event-text {
+    font-size: 0.88rem;
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.timeline-event-time {
+    font-size: 0.78rem;
+    color: var(--lux-text-muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+/* ============================================================
+   7. RESPONSIVE BREAKPOINTS, SPACING & OVERFLOW MANAGEMENT
+   Fluid spacing, balanced paddings, and edge-touch prevention
+   across Desktop, Laptop, Tablet, and Mobile viewports
+   ============================================================ */
+
+/* Global Overflow Protection & Box-Sizing Stability */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+.admin-layout,
+.container-fluid,
+.admin-main,
+#mainContent {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Fluid Responsive Media & Table Wrappers */
+img, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.table-responsive,
+.lux-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- TIER 1: LAPTOPS & DESKTOPS (<= 1200px) --- */
+@media (max-width: 1200px) {
+    .kpi-row-exact {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.15rem;
+    }
+    .lux-modules-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .admin-content {
+        padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.25rem, 2vw, 2rem) 4rem clamp(1.25rem, 2vw, 2rem);
+    }
+}
+
+/* --- TIER 2: TABLETS & SMALL LAPTOPS (<= 992px) --- */
+@media (max-width: 992px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.show {
+        transform: translateX(0);
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+    }
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+    .admin-content {
+        padding: 1.5rem 1.25rem 3.5rem 1.25rem;
+    }
+    .admin-topbar,
+    .lux-topbar,
+    .unified-topbar {
+        padding: 0 1.25rem;
+    }
+    .lux-page-header {
+        margin-bottom: 1.5rem;
+    }
+    .lux-panel {
+        border-radius: 14px;
+    }
+}
+
+/* --- TIER 3: LARGE MOBILE & SMALL TABLETS (<= 768px) --- */
+@media (max-width: 768px) {
+    .admin-content {
+        padding: 1.25rem 1rem 3rem 1rem;
+    }
+    .admin-topbar,
+    .lux-topbar,
+    .unified-topbar {
+        padding: 0 1rem;
+    }
+    .lux-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .lux-page-header > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+    .btn-upload-manual,
+    .btn-add-equipment {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0.55rem 1rem;
+    }
+    .kpi-row-exact {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+    .lux-kpi-card {
+        padding: 1.15rem 1.15rem;
+        min-height: 130px;
+    }
+    .kpi-metric-number {
+        font-size: 1.85rem;
+    }
+    .lux-panel-header {
+        padding: 1rem 1.15rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .lux-table thead th,
+    .lux-table tbody td {
+        padding: 0.85rem 0.95rem;
+    }
+    .modal-dialog {
+        margin: 0.75rem auto !important;
+        max-width: calc(100vw - 1.5rem) !important;
+    }
+}
+
+/* --- TIER 4: SMARTPHONES (<= 576px) --- */
+@media (max-width: 576px) {
+    .admin-content {
+        padding: 1rem 0.75rem 2.5rem 0.75rem !important;
+    }
+    .admin-topbar,
+    .lux-topbar,
+    .unified-topbar {
+        padding: 0.5rem 0.75rem;
+        height: auto;
+        min-height: 58px;
+    }
+    .topbar-left {
+        gap: 0.65rem;
+    }
+    .sidebar-toggle-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .topbar-right {
+        gap: 0.5rem;
+    }
+    .user-profile-badge,
+    .unified-profile-pill {
+        padding: 0.25rem 0.55rem;
+        gap: 0.4rem;
+    }
+    .btn-signout-unified,
+    .btn-logout {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.78rem;
+    }
+    .kpi-row-exact {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+    }
+    .lux-kpi-card {
+        padding: 1rem 1.1rem;
+        min-height: auto;
+        border-radius: 14px;
+    }
+    .kpi-wave-graphic,
+    .stat-card-wave {
+        width: 90px;
+        height: 32px;
+    }
+    .lux-title-group {
+        padding-left: 10px;
+        border-left-width: 3px;
+    }
+    .lux-page-title {
+        font-size: 1.35rem;
+    }
+    .lux-page-subtitle {
+        font-size: 0.82rem;
+    }
+    .lux-panel {
+        border-radius: 12px;
+    }
+    .lux-table thead th,
+    .lux-table tbody td {
+        padding: 0.75rem 0.8rem;
+        font-size: 0.82rem;
+    }
+    .modal-dialog {
+        margin: 0.5rem auto !important;
+        max-width: calc(100vw - 1rem) !important;
+    }
+    .modal-content {
+        border-radius: 12px !important;
+    }
+    .modal-header,
+    .modal-footer {
+        padding: 0.85rem 1rem !important;
+    }
+    .modal-body {
+        padding: 1rem 0.85rem !important;
+    }
+}
+
+
+/* ============================================================
+   HIGH-CONTRAST TYPOGRAPHY & VISIBILITY SYSTEM (WCAG AAA)
+   Fixes all invisible / dim fonts across cards, forms, tables & labels
+   ============================================================ */
+
+/* 1. Muted Text: boosted from dim grey to crisp, readable warm champagne-platinum */
+.text-muted,
+p.text-muted,
+span.text-muted,
+div.text-muted,
+small.text-muted,
+label.text-muted,
+.text-secondary,
+.small.text-muted,
+.text-white-50 {
+    color: #C8BFB5 !important;
+    opacity: 1 !important;
+}
+
+/* 2. Form Labels & Field Titles */
+.form-label,
+label.form-label,
+label {
+    color: #F5EBE0 !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.02em !important;
+    margin-bottom: 0.4rem !important;
+    display: inline-block !important;
+}
+
+label.text-muted,
+.form-label.text-muted {
+    color: #F5EBE0 !important;
+    font-weight: 600 !important;
+}
+
+/* 3. Input Placeholders */
+.form-control::placeholder,
+.form-control-glass::placeholder,
+input::placeholder,
+textarea::placeholder,
+::placeholder {
+    color: #A3998E !important;
+    opacity: 0.9 !important;
+}
+
+/* 4. Form Controls & Select Inputs */
+.form-control,
+.form-select,
+.form-control-glass,
+.form-select-glass {
+    color: #FFFFFF !important;
+    background-color: rgba(22, 17, 15, 0.92) !important;
+    border: 1px solid rgba(201, 154, 86, 0.3) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-control-glass:focus,
+.form-select-glass:focus {
+    border-color: #E9B96E !important;
+    box-shadow: 0 0 0 3px rgba(201, 154, 86, 0.25) !important;
+    color: #FFFFFF !important;
+    background-color: rgba(28, 22, 19, 0.98) !important;
+}
+
+.form-select option,
+.form-select-glass option,
+select option {
+    background-color: #1A1411 !important;
+    color: #FFFFFF !important;
+}
+
+/* 5. Subtitles & Explanatory Descriptions */
+.section-subtitle,
+.panel-subtitle,
+.card-subtitle,
+.lux-page-subtitle,
+p.small,
+p {
+    color: #C8BFB5 !important;
+    line-height: 1.55 !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: #FFFFFF !important;
+}
+
+/* 6. Alert & Notice Banners */
+.alert,
+.alert-info,
+.alert-primary {
+    background: rgba(35, 27, 21, 0.92) !important;
+    border: 1px solid rgba(201, 154, 86, 0.38) !important;
+    color: #F5EBE0 !important;
+    border-radius: 12px !important;
+}
+
+.alert i,
+.alert .bi {
+    color: #E9B96E !important;
+}
+
+/* 7. Dropzone Text */
+.upload-dropzone h6 {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+.upload-dropzone p,
+.upload-dropzone small {
+    color: #C8BFB5 !important;
+}
+
+.upload-icon {
+    color: #E9B96E !important;
+}
+
+/* 8. Table Column Headers & Cells */
+.table-glass th,
+table th,
+.table th {
+    color: #B0A69C !important;
+    font-weight: 700 !important;
+}
+
+.table-glass td,
+table td,
+.table td {
+    color: #F0E7DD !important;
+}

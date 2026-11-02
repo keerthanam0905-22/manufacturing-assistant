@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manufacturing Assistant | Engineer Dashboard</title>
+  
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/luxury-theme.css">
+  <link rel="stylesheet" href="../assets/css/workflow-components.css">
+  <!-- Google Fonts (Inter & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="industrial-theme">
+
+  <!-- Subtle Dark Navy Factory Lighting (Ambient only, no scattered objects) -->
+  <div class="factory-lighting-layer" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-top"></div>
+    <div class="ambient-glow ambient-glow-bottom"></div>
+    <div class="subtle-floor-grid"></div>
+  </div>
+
+  <!-- 1. UNIFIED TOP NAVIGATION BAR -->
+  <header class="unified-topbar sticky-top px-3" id="topNavbar">
+    <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+      
+      <div class="d-flex align-items-center gap-3">
+        <!-- Mobile Sidebar Toggle -->
+        <button class="btn btn-sm btn-secondary-glass d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+          <i class="bi bi-list text-white fs-5"></i>
+        </button>
+
+        <!-- Application Brand -->
+        <a class="unified-brand" href="#">
+          <div class="unified-brand-badge">
+            <i class="bi bi-gear-fill"></i>
+          </div>
+          <div>
+            <div class="unified-brand-title">Manufacturing Assistant</div>
+            <div class="unified-brand-subtitle">Engineer Workstation</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Nav: Live Status, Profile Pill, Sign Out -->
+      <div class="d-flex align-items-center gap-3">
+        <div class="system-status-indicator d-none d-sm-flex">
+          <span class="unified-status-dot dot-success"></span>
+          <span>CNC-500 Feed Online</span>
+        </div>
+
+        <!-- Workflow Notification Bell Mount Point -->
+        <div id="engineerWorkflowNotifMount" class="d-inline-flex align-items-center"></div>
+
+        <!-- User Profile Pill -->
+        <div class="unified-profile-pill">
+          <div class="unified-profile-avatar">
+            E
+          </div>
+          <div class="d-none d-md-block lh-1">
+            <div class="fw-semibold small">Field Engineer</div>
+            <span class="role-badge-pill role-badge-engineer" style="font-size: 0.65rem; padding: 0.1rem 0.45rem;">ENGINEER</span>
+          <i class="bi bi-chevron-down ms-1 text-muted" style="font-size: 0.72rem;"></i>
+          </div>
+        </div>
+
+        <!-- Sign Out -->
+        <a href="../admin/index.html" class="btn-signout-unified" title="Sign Out">
+          <i class="bi bi-box-arrow-left"></i>
+          <span class="d-none d-md-inline">Sign Out</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- APP WRAPPER: SIDEBAR + MAIN CONTENT -->
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- 2. FIXED, CLEAN LEFT SIDEBAR (Desktop) -->
+      <aside class="col-md-3 col-lg-2 d-none d-md-block sidebar border-end min-vh-100 p-0" id="desktopSidebar">
+        <div class="sidebar-sticky p-3">
+          <div class="sidebar-heading text-uppercase text-muted fw-bold small mb-3 px-2">Navigation</div>
+          <nav class="nav nav-pills flex-column gap-1">
+            <a class="nav-link active d-flex align-items-center gap-2 py-2 px-3 rounded-2" href="#dashboardSection" id="navDashboard">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard</span>
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2 py-2 px-3 rounded-2 text-white" href="#askAiSection" id="navAskAi">
+              <i class="bi bi-robot"></i>
+              <span>Ask AI</span>
+            </a>
+            <a class="nav-link d-flex align-items-center justify-content-between py-2 px-3 rounded-2 text-white" href="query-history.html" id="navQueryHistory">
+              <span class="d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history"></i>
+                <span>Query History</span>
+              </span>
+              <span class="badge bg-secondary text-white rounded-pill" id="historyCounterBadge">3</span>
+            </a>
+          </nav>
+
+          <hr class="my-4 text-muted opacity-25">
+
+          <!-- Active Asset Status in Sidebar -->
+          <div class="sidebar-heading text-uppercase text-muted fw-bold small mb-2 px-2">Active Station</div>
+          <div class="card border-0 sidebar-asset-card p-3 rounded-2">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge bg-dark text-success border border-success border-opacity-50">Running</span>
+              <span class="fw-semibold small text-truncate text-white" id="sidebarMachineName">CNC Milling Machine 5-Axis</span>
+            </div>
+            <div class="small text-white-50" style="font-size: 0.75rem;">Model: CNC-500-HD</div>
+            <div class="small text-white-50" style="font-size: 0.75rem;">Manual: Rev 3.4 (2025)</div>
+            <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span class="text-white-50" style="font-size: 0.7rem;">Spindle:</span>
+              <span class="badge bg-primary text-white font-monospace" style="font-size: 0.7rem;">8,500 RPM</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- SIDEBAR (Mobile Offcanvas) -->
+      <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header border-bottom border-secondary">
+          <h5 class="offcanvas-title d-flex align-items-center gap-2 fs-6" id="sidebarOffcanvasLabel">
+            <i class="bi bi-gear-wide-connected text-primary"></i> Manufacturing Assistant
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+          <div class="sidebar-heading text-uppercase text-muted fw-bold small mb-3">Navigation</div>
+          <nav class="nav nav-pills flex-column gap-1">
+            <a class="nav-link active d-flex align-items-center gap-2 py-2 px-3 rounded-2" href="#dashboardSection" data-bs-dismiss="offcanvas">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard</span>
+            </a>
+            <a class="nav-link d-flex align-items-center gap-2 py-2 px-3 rounded-2 text-white" href="#askAiSection" data-bs-dismiss="offcanvas">
+              <i class="bi bi-robot"></i>
+              <span>Ask AI</span>
+            </a>
+            <a class="nav-link d-flex align-items-center justify-content-between py-2 px-3 rounded-2 text-white" href="query-history.html" data-bs-dismiss="offcanvas">
+              <span class="d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history"></i>
+                <span>Query History</span>
+              </span>
+              <span class="badge bg-secondary rounded-pill">3</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 3. MAIN DASHBOARD CONTENT AREA -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" id="mainContent">
+        
+        <!-- Dashboard Header -->
+        <section id="dashboardSection" class="mb-4">
+          <div class="engineer-page-header">
+            <div class="engineer-title-group">
+              <h1 class="engineer-page-title">Engineer Dashboard</h1>
+              <p class="engineer-page-subtitle">Structure-aware technical manual assistant & live CNC milling machine copilot.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="system-status-indicator">
+                <span class="status-dot"></span>
+                <span>RAG Engine Online (Structure-Aware)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Telemetry & Status KPI Cards (Dark Navy Glassmorphism) -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 stat-card">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="text-white-50 small text-uppercase fw-semibold">Target Machine</div>
+                      <div class="fw-bold fs-6 text-white mt-1" id="kpiTargetMachine">CNC Milling (CNC-500)</div>
+                      <div class="small text-success mt-1"><i class="bi bi-check2-circle me-1"></i>Manual Loaded</div>
+                    </div>
+                    <div class="stat-icon stat-icon-primary rounded-3 p-3">
+                      <i class="bi bi-cpu fs-4"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-card-wave"></div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 stat-card">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="text-white-50 small text-uppercase fw-semibold">Indexed Manual</div>
+                      <div class="fw-bold fs-6 text-white mt-1" id="kpiManualName">CNC-500-MNT-Manual</div>
+                      <div class="small text-white-50 mt-1">Revision: <strong class="text-warning">Rev 3.4</strong></div>
+                    </div>
+                    <div class="stat-icon stat-icon-info rounded-3 p-3">
+                      <i class="bi bi-journal-bookmark fs-4"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-card-wave"></div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 stat-card">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="text-white-50 small text-uppercase fw-semibold">Avg. Confidence</div>
+                      <div class="fw-bold fs-6 text-success mt-1">98.2% Grounded</div>
+                      <div class="small text-white-50 mt-1">Structure-aware chunks</div>
+                    </div>
+                    <div class="stat-icon stat-icon-success rounded-3 p-3">
+                      <i class="bi bi-patch-check fs-4"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-card-wave"></div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 stat-card">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="text-white-50 small text-uppercase fw-semibold">Floor Shift</div>
+                      <div class="fw-bold fs-6 text-white mt-1">Shift A (Morning)</div>
+                      <div class="small text-white-50 mt-1"><i class="bi bi-clock me-1"></i>Active Now</div>
+                    </div>
+                    <div class="stat-icon stat-icon-warning rounded-3 p-3">
+                      <i class="bi bi-person-workspace fs-4"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-card-wave"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 3 & 4. QUESTION FORM & AI ANSWER SECTION -->
+        <section id="askAiSection" class="mb-5">
+          <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header border-bottom py-3 px-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="bg-primary text-white p-2 rounded-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                    <i class="bi bi-robot"></i>
+                  </div>
+                  <div>
+                    <h5 class="card-title fw-bold text-white mb-0">Ask AI Technical Copilot</h5>
+                    <small class="text-white-50">Query machine manuals, maintenance SOPs, and error diagnostics.</small>
+                  </div>
+                </div>
+                <span class="badge bg-dark text-info border border-secondary">
+                  <!-- DJANGO REST API INTEGRATION POINT: POST /api/ai/query/ -->
+                  Django RAG Connected
+                </span>
+              </div>
+            </div>
+
+            <div class="card-body p-4">
+              <!-- AI Question Form -->
+              <form id="aiQuestionForm" novalidate>
+                
+                <!-- Machine Selection Dropdown -->
+                <div class="mb-3">
+                  <label for="machineSelect" class="form-label fw-semibold text-white d-flex align-items-center gap-2">
+                    <i class="bi bi-gear-fill text-primary"></i> Select Machine
+                    <span class="text-danger">*</span>
+                  </label>
+                  <!-- DJANGO REST API INTEGRATION POINT: Options populated from GET /api/machines/ -->
+                  <select id="machineSelect" class="form-select form-select-lg" required>
+                    <option value="M-HP200" selected>HP-200 Industrial Hydraulic Press (Model: HP-200)</option>
+                    <option value="M-AC90">AC-90 Industrial Air Compressor System (Model: AC-90)</option>
+                    <option value="CNC-500">CNC Milling Machine 5-Axis (Model: CNC-500-HD)</option>
+                    <option value="HMP-250">Hydraulic Injection Molding Press (Model: HMP-250-V)</option>
+                    <option value="IRB-6700">Industrial Robotic Arm 6-Axis (Model: IRB-6700-200)</option>
+                    <option value="ACS-100">Automated Conveyor Sorting System (Model: ACS-100-PRO)</option>
+                  </select>
+                  <div class="form-text text-white-50">
+                    <i class="bi bi-info-circle me-1"></i>Choosing a machine automatically binds queries to that machine's verified manual and schematic context.
+                  </div>
+                </div>
+
+                <!-- Question Textarea -->
+                <div class="mb-3">
+                  <label for="questionInput" class="form-label fw-semibold text-white d-flex align-items-center gap-2">
+                    <i class="bi bi-question-circle-fill text-primary"></i> Machine Question
+                    <span class="text-danger">*</span>
+                  </label>
+                  <textarea 
+                    id="questionInput" 
+                    class="form-control" 
+                    rows="4" 
+                    placeholder="Ask a question about the selected machine..." 
+                    required></textarea>
+                </div>
+
+                <!-- Quick Query Suggestions Chips -->
+                <div class="mb-3">
+                  <span class="text-white-50 small fw-semibold me-2"><i class="bi bi-lightbulb text-warning me-1"></i>Official &amp; Sample Prompts:</span>
+                  <div class="d-inline-flex flex-wrap gap-1 mt-1" id="promptChips">
+                    <button type="button" class="btn btn-sm btn-outline-info prompt-chip" data-query="What does E17 mean?">
+                      <i class="bi bi-patch-question me-1"></i>What does E17 mean?
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-info prompt-chip" data-query="How often should the AC-90 AF-10 filter indicator be checked, and when is the planned filter replacement due?">
+                      <i class="bi bi-funnel me-1"></i>AC-90 AF-10 Filter Schedule
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-info prompt-chip" data-query="What is the normal operating pressure range?">
+                      Normal Operating Pressure
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-info prompt-chip" data-query="What should be recorded before escalation?">
+                      Escalation Requirements
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary prompt-chip" data-query="How do I troubleshoot Spindle Overheat Error E-304?">
+                      Spindle Overheat (E-304)
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-warning prompt-chip" data-query="Conveyor sorting drive motor torque sensor calibration and telemetry baud rate setting.">
+                      <i class="bi bi-exclamation-triangle me-1"></i>Unindexed Gap (Drive Motor)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Action Buttons: "Ask AI" + Voice Assistant -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary text-white-50" id="resetQuestionBtn">
+                      <i class="bi bi-eraser me-1"></i> Clear
+                    </button>
+                    <button type="button" class="btn btn-outline-info text-info d-inline-flex align-items-center gap-1" id="voiceInputBtn" title="Speak Question (Speech-to-Text)">
+                      <i class="bi bi-mic-fill" id="voiceMicIcon"></i>
+                      <span>Voice</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-light text-white-50 d-inline-flex align-items-center gap-1" id="speakAnswerBtn" title="Read Answer Aloud (Text-to-Speech)">
+                      <i class="bi bi-volume-up-fill" id="speakIcon"></i>
+                      <span>Listen</span>
+                    </button>
+                  </div>
+                  <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" id="askAiBtn">
+                    <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    <i class="bi bi-robot" id="btnIcon"></i>
+                    <span id="btnText">Ask AI</span>
+                  </button>
+                </div>
+
+
+              </form>
+            </div>
+
+            <!-- 4 & 5. AI ANSWER SECTION WITH SOURCE INFORMATION -->
+            <div class="card-footer p-4 border-top" id="aiAnswerContainer">
+              
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-dark text-success border border-success border-opacity-50 px-2 py-1">
+                    <i class="bi bi-check-circle-fill me-1"></i> Verified AI Answer
+                  </span>
+                  <span class="badge bg-dark text-white border border-secondary" id="answerConfidence">Confidence: 98.4%</span>
+                </div>
+                <div class="small text-white-50" id="answerTimestamp">
+                  <i class="bi bi-clock-history me-1"></i>Last Updated: Today at 12:15 PM
+                </div>
+              </div>
+
+              <!-- AI Answer Text Content (Initially realistic mock data) -->
+              <div class="ai-answer-card p-4 rounded-3 border mb-3" id="answerContent">
+                <h6 class="fw-bold text-white mb-2" id="answerHeading">
+                  <i class="bi bi-tools text-primary me-2"></i>Spindle Overheat (Error E-304) Resolution Procedure
+                </h6>
+                <div class="text-white-50 small mb-3 lh-base" id="answerBody">
+                  <p class="mb-2 text-white">
+                    According to the technical service manual, <strong>Error E-304</strong> indicates that spindle bearing thermistor <code>TH-02</code> has exceeded the operating threshold of <strong>75.0 °C</strong>. Follow the certified steps below:
+                  </p>
+                  <ol class="ps-3 mb-3 text-white-50">
+                    <li class="mb-1"><strong class="text-white">Engage Controlled Feed Hold:</strong> Immediately pause the active cycle via the control pendant. Do not cut main breaker power suddenly to prevent thermal shock to ceramic bearings.</li>
+                    <li class="mb-1"><strong class="text-white">Check Coolant Circuit Flow:</strong> Verify chiller reservoir fluid level and ensure manifold supply valve <code>V-12</code> is in the fully open position.</li>
+                    <li class="mb-1"><strong class="text-white">Inspect Return Filter Mesh:</strong> Clear cartridge filter <code>F-02</code> of swarf or metal fines that may impede cooling return pressure.</li>
+                    <li><strong class="text-white">Mandatory Idle Dwell:</strong> Maintain auxiliary chiller circulation for a minimum of 20 minutes until temperature stabilizes below 50.0 °C before clearing the alarm.</li>
+                  </ol>
+                  <div class="alert alert-warning py-2 px-3 small mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-triangle-fill flex-shrink-0 text-warning fs-5"></i>
+                    <div>
+                      <strong>Safety Protocol:</strong> If the temperature does not drop below 60.0 °C within 10 minutes of coolant circulation, initiate Lockout/Tagout (LOTO) and contact the Shift Supervisor.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. SOURCE INFORMATION SECTION -->
+              <div class="source-info-card p-3 rounded-3 border">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-journal-check text-cyan fs-5"></i>
+                    <h6 class="fw-bold small text-uppercase text-cyan mb-0">Verified Source Documentation</h6>
+                  </div>
+                  <span class="badge bg-dark text-cyan border border-info border-opacity-25" style="font-size: 0.72rem;">
+                    Structure-Aware RAG Match
+                  </span>
+                </div>
+
+                <div class="row g-2 pt-1 text-center text-sm-start">
+                  
+                  <!-- Manual Name -->
+                  <div class="col-sm-5">
+                    <div class="p-2 border border-secondary border-opacity-25 rounded bg-dark h-100">
+                      <div class="text-white-50 small" style="font-size: 0.72rem;">Manual Name</div>
+                      <div class="fw-bold text-white text-truncate small" id="sourceManualName" title="CNC-500 5-Axis Milling Center Technical Service & Maintenance Manual">
+                        CNC-500 5-Axis Milling Service Manual
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Revision -->
+                  <div class="col-sm-3 col-6">
+                    <div class="p-2 border border-secondary border-opacity-25 rounded bg-dark h-100">
+                      <div class="text-white-50 small" style="font-size: 0.72rem;">Revision</div>
+                      <div class="fw-bold text-info small" id="sourceRevision">
+                        Rev 3.4 (2025)
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Page Number -->
+                  <div class="col-sm-4 col-6">
+                    <div class="p-2 border border-secondary border-opacity-25 rounded bg-dark h-100">
+                      <div class="text-white-50 small" style="font-size: 0.72rem;">Page Number</div>
+                      <div class="fw-bold text-white small" id="sourcePage">
+                        Page 142 (Section 4.3.2)
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-2 pt-1 px-1">
+                  <small class="text-white-50 font-monospace" id="sourceHierarchy" style="font-size: 0.72rem;">
+                    Path: Chapter 4 > Spindle Subsystem > 4.3 Thermal Alarms > 4.3.2 Error E-304
+                  </small>
+                  <small class="text-info fw-semibold" role="button" id="viewFullManualBtn">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>View Manual
+                  </small>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="appToast" class="toast align-items-center text-white bg-dark border-secondary border shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">
+          Notification message.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 Bundle JS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="../assets/js/knowledge-gap-workflow.js"></script>
+  <script src="assets/js/script.js"></script>
+
+  <!-- ============================================================
+       MODAL: ENGINEER TECHNICAL MANUAL VIEWER
+       ============================================================ -->
+  <div class="modal fade modal-glass" id="engineerDocViewerModal" tabindex="-1" aria-labelledby="engineerDocViewerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="d-flex align-items-center gap-2">
+            <div class="rounded p-2 bg-primary-subtle text-info">
+              <i class="bi bi-file-earmark-pdf-fill fs-5"></i>
+            </div>
+            <div>
+              <h5 class="modal-title fs-6 fw-bold mb-0 text-white" id="engineerDocViewerModalLabel">Indexed Technical Manual Viewer</h5>
+              <small class="text-muted" id="engineerDocViewerReqId">Verified RAG Document</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Document Overview Card -->
+          <div class="p-3 rounded mb-3" style="background: rgba(30, 24, 20, 0.85); border: 1px solid var(--lux-panel-border);">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-file-earmark-pdf-fill fs-1 text-danger"></i>
+                <div>
+                  <h6 class="fw-bold text-white mb-1" id="engViewerDocTitle">Technical Manual Title</h6>
+                  <div class="text-muted small" id="engViewerDocMeta">
+                    Applicable Unit: <strong>CNC Milling Center</strong> &bull; Revision: <strong>Rev 3.4</strong>
+                  </div>
+                </div>
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success border-opacity-25 px-2 py-1">
+                <i class="bi bi-shield-check me-1"></i> Active Vector Index
+              </span>
+            </div>
+          </div>
+
+          <!-- Content Snippet / SOP Preview -->
+          <div class="mb-3">
+            <label class="form-label text-muted small text-uppercase fw-bold">Manual Section Extract &amp; Calibration Procedure</label>
+            <div class="p-3 rounded border border-secondary border-opacity-25 bg-dark" id="engViewerDocExcerpt">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Associated Knowledge Gap Request Info (if applicable) -->
+          <div class="p-3 rounded border border-info border-opacity-25 bg-dark mb-2" id="engViewerGapInfoBox">
+            <div class="small text-info fw-bold mb-1">
+              <i class="bi bi-info-circle me-1"></i> Knowledge Gap Resolution Audit
+            </div>
+            <p class="mb-0 text-white-50 small" id="engViewerGapText">
+              Sourced by Plant Supervisor &bull; Approved and Published by System Admin.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary-glass" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary-glass" id="btnAskAboutManual">
+            <i class="bi bi-chat-left-dots-fill me-1"></i> Query AI About This Manual
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
